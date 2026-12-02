@@ -1,0 +1,2959 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sichon Tech Smart Print | ระบบสั่งปริ้นเอกสารอัตโนมัติ วิทยาลัยเทคนิคสิชล</title>
+
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Load Google Fonts: Prompt & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Prompt', 'Plus Jakarta Sans', 'sans-serif'],
+            mono: ['Plus Jakarta Sans', 'monospace'],
+          },
+          colors: {
+            skyGlass: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              300: '#7dd3fc',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+              900: '#0c4a6e',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       1. iOS 26 ULTRA-CLEAR LIQUID GLASS SYSTEM (SKY BLUE & CRISP WHITE)
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Prompt', 'Plus Jakarta Sans', sans-serif;
+      background-color: #ebf6ff;
+      color: #0c4a6e;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Custom Sky Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(224, 242, 254, 0.45);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(56, 189, 248, 0.55);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(2, 132, 199, 0.80);
+    }
+
+    /* Ultra-Clear Liquid Glass Surface with Specular White Rim Highlights */
+    .liquid-glass {
+      position: relative;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.45) 0%, rgba(224, 242, 254, 0.28) 100%);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 1),
+        inset 0 -2px 4px rgba(125, 211, 252, 0.40),
+        0 18px 42px rgba(14, 165, 233, 0.12);
+      overflow: hidden;
+    }
+
+    .liquid-glass-card {
+      position: relative;
+      background: linear-gradient(150deg, rgba(255, 255, 255, 0.52) 0%, rgba(240, 249, 255, 0.32) 100%);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.90);
+      box-shadow:
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.98),
+        inset 0 -1.5px 3px rgba(186, 230, 253, 0.36),
+        0 12px 30px rgba(2, 132, 199, 0.09);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+      overflow: hidden;
+    }
+
+    .liquid-glass-card:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 1),
+        0 18px 38px rgba(14, 165, 233, 0.16);
+    }
+
+    /* Cursor-Following Radial Glare Layer */
+    .glare-surface::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(255, 255, 255, 0.62),
+        rgba(125, 211, 252, 0.15) 45%,
+        transparent 75%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 1;
+    }
+    .glare-surface:hover::before {
+      opacity: 1;
+    }
+
+    /* Strictly 0-Degree Upright Collapsible Curved Sidebar (276px <-> 74px) */
+    .curved-sidebar {
+      width: 276px;
+      min-width: 276px;
+      border-radius: 30px;
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.50) 0%, rgba(224, 242, 254, 0.30) 100%);
+      backdrop-filter: blur(26px) saturate(185%);
+      -webkit-backdrop-filter: blur(26px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 1),
+        inset 0 -2px 5px rgba(56, 189, 248, 0.36),
+        0 20px 50px rgba(14, 165, 233, 0.15);
+      transition: width 0.36s cubic-bezier(0.22, 1, 0.36, 1), min-width 0.36s cubic-bezier(0.22, 1, 0.36, 1), padding 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: none !important;
+    }
+
+    .curved-sidebar.is-collapsed {
+      width: 74px;
+      min-width: 74px;
+      padding-left: 8px;
+      padding-right: 8px;
+    }
+
+    /* Active Navigation Pill */
+    .nav-pill-active {
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.92) 0%, rgba(224, 242, 254, 0.72) 100%);
+      border: 1px solid rgba(255, 255, 255, 1);
+      box-shadow:
+        0 6px 16px rgba(14, 165, 233, 0.18),
+        inset 0 1.5px 1px rgba(255, 255, 255, 1);
+      color: #0284c7 !important;
+    }
+
+    /* Ambient Floating Glass Orbs & Caustic Waves */
+    @keyframes floatSlow {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(18px, -22px) scale(1.05); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-20px, 16px) scale(0.96); }
+    }
+    .orb-animate-1 { animation: floatSlow 9s ease-in-out infinite; }
+    .orb-animate-2 { animation: floatReverse 11s ease-in-out infinite; }
+
+    @keyframes waveShimmer {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
+    }
+    .caustic-wave { animation: waveShimmer 6s ease-in-out infinite; }
+
+    /* Error Shake Animation */
+    @keyframes errorShake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .animate-shake {
+      animation: errorShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    /* 3D Interactive Live Paper Preview Sheet */
+    .paper-stage {
+      perspective: 950px;
+    }
+    .paper-sheet {
+      transition: all 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .paper-sheet.is-bw {
+      filter: grayscale(100%) contrast(112%);
+    }
+    .paper-sheet.size-a4 {
+      width: 174px;
+      height: 242px;
+    }
+    .paper-sheet.size-a3 {
+      width: 210px;
+      height: 274px;
+    }
+    @keyframes flipPaper3D {
+      0% { transform: rotateY(0deg) scale(1); }
+      45% { transform: rotateY(90deg) scale(0.92); }
+      100% { transform: rotateY(0deg) scale(1); }
+    }
+    .paper-flip-anim {
+      animation: flipPaper3D 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* File Upload Sweeping Laser Scan Bar */
+    @keyframes fileScan {
+      0% { top: 0%; opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { top: 100%; opacity: 0; }
+    }
+    .scan-beam {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 3.5px;
+      background: linear-gradient(90deg, transparent, #0ea5e9, #38bdf8, #0ea5e9, transparent);
+      box-shadow: 0 0 14px #0ea5e9, 0 0 26px #38bdf8;
+      animation: fileScan 1.35s ease-in-out forwards;
+    }
+
+    /* QR Code Laser Scanner Line */
+    @keyframes qrLaser {
+      0%, 100% { top: 8%; }
+      50% { top: 88%; }
+    }
+    .qr-laser-line {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      height: 2.5px;
+      background: linear-gradient(90deg, transparent, #ef4444, #0ea5e9, #ef4444, transparent);
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.7);
+      animation: qrLaser 2.2s ease-in-out infinite;
+    }
+
+    /* Hardware Spooler Laser Bar */
+    @keyframes hardwareLaser {
+      0%, 100% { transform: translateX(-100%); }
+      50% { transform: translateX(100%); }
+    }
+    .printer-laser-sweep {
+      animation: hardwareLaser 2.1s ease-in-out infinite;
+    }
+
+    /* Spring Bounce Toast */
+    @keyframes springIn {
+      0% { transform: translateY(30px) scale(0.9); opacity: 0; }
+      70% { transform: translateY(-4px) scale(1.02); opacity: 1; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .toast-spring {
+      animation: springIn 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Tooltip on Collapsed Sidebar */
+    .is-collapsed .nav-btn:hover .collapsed-tooltip {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  </style>
+</head>
+<body class="selection:bg-sky-200 selection:text-sky-950">
+
+  <!-- ========================================================================
+       AMBIENT SKY BLUE & WHITE CAUSTIC LIGHT RIBBON BACKDROP
+       ======================================================================== -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="orb-animate-1 absolute -top-24 -left-20 w-[620px] h-[620px] rounded-full bg-sky-300/65 blur-[110px]"></div>
+    <div class="orb-animate-2 absolute top-1/4 right-1/4 w-[520px] h-[520px] rounded-full bg-white/95 blur-[90px]"></div>
+    <div class="orb-animate-1 absolute bottom-0 left-1/3 w-[600px] h-[600px] rounded-full bg-sky-400/40 blur-[120px]"></div>
+    <div class="orb-animate-2 absolute -bottom-16 right-6 w-[460px] h-[460px] rounded-full bg-cyan-300/50 blur-[100px]"></div>
+
+    <svg class="w-full h-full object-cover" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <filter id="causticGlow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="8" result="blur1" />
+          <feGaussianBlur stdDeviation="18" result="blur2" />
+          <feMerge>
+            <feMergeNode in="blur2" />
+            <feMergeNode in="blur1" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+        <linearGradient id="waveSky1" x1="0%" y1="20%" x2="100%" y2="80%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35" />
+          <stop offset="35%" stop-color="#0ea5e9" stop-opacity="0.80" />
+          <stop offset="65%" stop-color="#ffffff" stop-opacity="1" />
+          <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.35" />
+        </linearGradient>
+        <linearGradient id="waveSky2" x1="100%" y1="10%" x2="0%" y2="90%">
+          <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.3" />
+          <stop offset="50%" stop-color="#0284c7" stop-opacity="0.60" />
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.95" />
+        </linearGradient>
+      </defs>
+
+      <path
+        class="caustic-wave"
+        d="M -120 250 C 240 130, 520 380, 900 250 C 1180 155, 1340 80, 1560 140"
+        stroke="url(#waveSky1)"
+        stroke-width="4"
+        filter="url(#causticGlow)"
+      />
+      <path
+        class="caustic-wave"
+        style="animation-delay: 2s;"
+        d="M -90 470 C 300 550, 580 240, 960 410 C 1220 525, 1380 660, 1550 730"
+        stroke="url(#waveSky2)"
+        stroke-width="3.6"
+        filter="url(#causticGlow)"
+      />
+      <path
+        class="caustic-wave"
+        style="animation-delay: 3.5s;"
+        d="M -100 790 C 360 710, 820 660, 1550 730"
+        stroke="url(#waveSky1)"
+        stroke-width="3.8"
+        filter="url(#causticGlow)"
+      />
+    </svg>
+  </div>
+
+  <!-- ========================================================================
+       1. UNIFIED SINGLE-LOGIN & REGISTRATION GATE (ROLE-BASED ROUTING)
+       ======================================================================== -->
+  <section id="unifiedAuthGate" class="relative z-10 min-h-screen w-full max-w-[1440px] mx-auto px-4 sm:px-6 py-8 flex items-center justify-center">
+    <div id="unifiedAuthCard" class="w-full max-w-lg liquid-glass glare-surface rounded-[34px] p-6 sm:p-8 space-y-6 shadow-2xl">
+      <div class="relative z-10 space-y-5">
+
+        <!-- Header Branding -->
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-400 to-sky-600 text-white flex items-center justify-center shadow-lg shadow-sky-400/30 shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 6 2 18 2 18 9" />
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                <rect x="6" y="14" width="12" height="8" />
+              </svg>
+            </div>
+            <div>
+              <span class="text-[10px] font-bold tracking-wider uppercase text-sky-600 block">
+                SICHON TECHNICAL COLLEGE
+              </span>
+              <h1 class="text-lg sm:text-xl font-bold text-sky-950 leading-tight">
+                Sichon Tech Smart Print
+              </h1>
+            </div>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-white/85 border border-white text-sky-700 text-[11px] font-bold shadow-sm shrink-0">
+            โปรเจกต์จบ ปวช.3
+          </span>
+        </div>
+
+        <!-- Two Pill Tabs: Sign In vs Register -->
+        <div class="p-1.5 rounded-full bg-white/65 border border-white grid grid-cols-2 gap-1 shadow-inner">
+          <button
+            type="button"
+            id="authTabSignIn"
+            onclick="switchUnifiedAuthTab('signin')"
+            class="py-2.5 px-3 rounded-full text-xs sm:text-[13px] font-bold transition-all cursor-pointer bg-sky-600 text-white shadow-md shadow-sky-500/25"
+          >
+            เข้าสู่ระบบ (Sign In)
+          </button>
+          <button
+            type="button"
+            id="authTabRegister"
+            onclick="switchUnifiedAuthTab('register')"
+            class="py-2.5 px-3 rounded-full text-xs sm:text-[13px] font-semibold transition-all cursor-pointer text-sky-900 hover:bg-white/75"
+          >
+            ลงทะเบียนนักศึกษาใหม่ (Register)
+          </button>
+        </div>
+
+        <!-- TAB A: UNIFIED SIGN IN FORM -->
+        <form id="unifiedSignInForm" class="space-y-4">
+          <div class="space-y-1">
+            <h2 class="text-base sm:text-lg font-bold text-sky-950">ลงชื่อเข้าใช้งานระบบ</h2>
+            <p class="text-xs text-sky-800/85">
+              กรอกอีเมลวิทยาลัย (<span class="font-semibold text-sky-700">@sichontc.ac.th</span>) หรือรหัสประจำตัว 11 หลัก ระบบจะแยกสิทธิ์นักศึกษาและผู้ดูแลระบบให้อัตโนมัติ
+            </p>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label for="signInIdentifier" class="block text-xs font-bold text-sky-900">
+                อีเมลวิทยาลัย / รหัสประจำตัว 11 หลัก
+              </label>
+              <span id="signInEmailPreview" class="text-[10.5px] font-semibold text-sky-700 bg-white/85 px-2.5 py-0.5 rounded-full border border-white">
+                @sichontc.ac.th
+              </span>
+            </div>
+            <input
+              id="signInIdentifier"
+              type="text"
+              required
+              autocomplete="username"
+              placeholder="กรอกรหัส 11 หลัก หรืออีเมล @sichontc.ac.th"
+              class="w-full h-11 px-4 rounded-2xl bg-white/85 focus:bg-white border border-white focus:border-sky-500 text-sm font-medium text-sky-950 placeholder-sky-400 outline-none shadow-sm transition-all"
+            />
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="signInPassword" class="block text-xs font-bold text-sky-900">
+              รหัสผ่าน (Password)
+            </label>
+            <div class="relative">
+              <input
+                id="signInPassword"
+                type="password"
+                required
+                autocomplete="current-password"
+                placeholder="กรอกรหัสผ่านของคุณ"
+                class="w-full h-11 px-4 pr-16 rounded-2xl bg-white/85 focus:bg-white border border-white focus:border-sky-500 text-sm font-medium text-sky-950 placeholder-sky-400 outline-none shadow-sm transition-all"
+              />
+              <button
+                type="button"
+                onclick="togglePasswordField('signInPassword', this)"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-sky-700 hover:text-sky-950 bg-white/90 px-2.5 py-0.5 rounded-lg border border-sky-200 cursor-pointer"
+              >
+                แสดง
+              </button>
+            </div>
+          </div>
+
+          <!-- Inline Auth Alert Box -->
+          <div id="signInErrorBox" class="hidden p-3.5 rounded-2xl bg-rose-50/95 border border-rose-200 text-rose-700 text-xs font-semibold leading-relaxed"></div>
+
+          <button
+            type="submit"
+            class="w-full h-12 rounded-2xl bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-600 hover:to-sky-700 text-white text-sm font-bold shadow-lg shadow-sky-500/25 transition-all cursor-pointer flex items-center justify-center gap-2"
+          >
+            <span>เข้าสู่ระบบ (Sign In)</span>
+            <span>→</span>
+          </button>
+        </form>
+
+        <!-- TAB B: STUDENT REGISTRATION FORM -->
+        <form id="unifiedRegisterForm" class="hidden space-y-3.5">
+          <div class="space-y-0.5">
+            <h2 class="text-base sm:text-lg font-bold text-sky-950">ลงทะเบียนนักศึกษาใหม่</h2>
+            <p class="text-xs text-sky-800/85">กรอกรหัสนักศึกษา 11 หลัก เพื่อสร้างบัญชี @sichontc.ac.th</p>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center justify-between gap-1">
+              <label for="regStudentId" class="block text-xs font-bold text-sky-900">รหัสนักศึกษา (11 หลัก)</label>
+              <span id="regEmailPreview" class="text-[10.5px] font-semibold text-sky-700 bg-white/85 px-2.5 py-0.5 rounded-full border border-white">
+                xxxxxxxxxxx@sichontc.ac.th
+              </span>
+            </div>
+            <input
+              id="regStudentId"
+              type="text"
+              inputmode="numeric"
+              maxlength="11"
+              required
+              placeholder="กรอกรหัสนักศึกษา 11 หลัก เช่น 68219100005"
+              class="w-full h-10 px-4 rounded-2xl bg-white/85 focus:bg-white border border-white focus:border-sky-500 text-sm font-semibold text-sky-950 placeholder-sky-400 outline-none shadow-sm"
+            />
+          </div>
+
+          <div class="space-y-1">
+            <label for="regFullName" class="block text-xs font-bold text-sky-900">ชื่อ - นามสกุล</label>
+            <input
+              id="regFullName"
+              type="text"
+              required
+              placeholder="เช่น นายกิตติพงศ์ ใจสะอาด"
+              class="w-full h-10 px-4 rounded-2xl bg-white/85 focus:bg-white border border-white focus:border-sky-500 text-sm text-sky-950 placeholder-sky-400 outline-none shadow-sm"
+            />
+          </div>
+
+          <div class="space-y-1">
+            <label for="regDepartment" class="block text-xs font-bold text-sky-900">แผนกวิชา</label>
+            <select
+              id="regDepartment"
+              required
+              class="w-full h-10 px-3.5 rounded-2xl bg-white/85 focus:bg-white border border-white focus:border-sky-500 text-xs font-semibold text-sky-950 outline-none shadow-sm"
+            >
+              <option value="เทคโนโลยีธุรกิจดิจิทัล">เทคโนโลยีธุรกิจดิจิทัล</option>
+              <option value="เทคโนโลยีสารสนเทศ">เทคโนโลยีสารสนเทศ</option>
+              <option value="ช่างยนต์">ช่างยนต์</option>
+              <option value="ช่างไฟฟ้ากำลัง">ช่างไฟฟ้ากำลัง</option>
+              <option value="การบัญชี">การบัญชี</option>
+            </select>
+          </div>
+
+          <div class="space-y-1">
+            <label for="regPassword" class="block text-xs font-bold text-sky-900">ตั้งรหัสผ่าน (อย่างน้อย 4 ตัวอักษร)</label>
+            <div class="relative">
+              <input
+                id="regPassword"
+                type="password"
+                minlength="4"
+                required
+                placeholder="กำหนดรหัสผ่านสำหรับเข้าใช้งาน"
+                class="w-full h-10 px-4 pr-16 rounded-2xl bg-white/85 focus:bg-white border border-white focus:border-sky-500 text-sm text-sky-950 placeholder-sky-400 outline-none shadow-sm"
+              />
+              <button
+                type="button"
+                onclick="togglePasswordField('regPassword', this)"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-sky-700 bg-white/90 px-2.5 py-0.5 rounded-lg border border-sky-200 cursor-pointer"
+              >
+                แสดง
+              </button>
+            </div>
+          </div>
+
+          <div id="registerErrorBox" class="hidden p-3 rounded-2xl bg-rose-50/95 border border-rose-200 text-rose-700 text-xs font-semibold"></div>
+
+          <button
+            type="submit"
+            class="w-full h-11 rounded-2xl bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-600 hover:to-sky-700 text-white text-sm font-bold shadow-lg shadow-sky-500/25 transition-all cursor-pointer"
+          >
+            ✓ ยืนยันการลงทะเบียนและเข้าใช้งาน
+          </button>
+        </form>
+
+        <!-- Footer Info -->
+        <div class="pt-3 border-t border-white/70 flex items-center justify-between text-[11px] text-sky-800/80">
+          <span>วิทยาลัยเทคนิคสิชล</span>
+          <span>ฐานข้อมูลกลาง: <strong class="text-sky-950">sichon_print_unified_db_v6</strong></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       2. EXCLUSIVE STUDENT PORTAL VIEW (HIDDEN UNTIL STUDENT AUTHENTICATED)
+       ======================================================================== -->
+  <div id="studentPortalShell" class="hidden relative z-10 min-h-screen w-full max-w-[1440px] mx-auto p-3 sm:p-5 lg:p-6 flex flex-col lg:flex-row items-start gap-5 lg:gap-6">
+
+    <!-- Student Left Collapsible Curved Sidebar (276px <-> 74px) -->
+    <aside
+      id="studentSidebar"
+      class="curved-sidebar lg:sticky lg:top-5 p-3.5 flex flex-col justify-between select-none shrink-0 mx-auto lg:mx-0"
+    >
+      <div class="w-full">
+        <!-- Header & Collapse Toggle -->
+        <div class="sb-header-row flex items-center justify-between px-1.5 pt-0.5 pb-3 border-b border-white/70">
+          <div class="sb-brand-group flex items-center gap-2.5 overflow-hidden">
+            <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-sky-400 to-sky-600 text-white flex items-center justify-center shadow-md shadow-sky-400/30 shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <polyline points="6 9 6 2 18 2 18 9" />
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                <rect x="6" y="14" width="12" height="8" />
+              </svg>
+            </div>
+            <div class="leading-tight">
+              <span class="block font-bold text-[15px] tracking-tight text-sky-950 whitespace-nowrap">SichonPrint</span>
+              <span class="block text-[9.5px] font-medium text-sky-700 whitespace-nowrap">ระบบสั่งปริ้นนักศึกษา</span>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="toggleSidebar('studentSidebar')"
+            title="ย่อ / ขยายแถบเมนู"
+            class="w-8 h-8 rounded-xl bg-white/75 hover:bg-white active:scale-95 border border-white flex items-center justify-center text-sky-700 hover:text-sky-950 shadow-sm transition-all duration-200 shrink-0 cursor-pointer"
+          >
+            <svg class="sb-toggle-icon w-4 h-4 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M13 17l5-5-5-5" />
+              <path d="M6 17V7" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Student Profile Badge -->
+        <div class="flex flex-col items-center justify-center pt-4 pb-3.5 w-full">
+          <div class="relative flex items-center justify-center">
+            <div class="w-[52px] h-[52px] rounded-full p-[2.5px] bg-gradient-to-b from-sky-400 to-white shadow-[0_6px_18px_rgba(14,165,233,0.22)]">
+              <div class="w-full h-full rounded-full bg-gradient-to-br from-sky-50 to-sky-100 flex items-center justify-center text-sky-700 font-bold text-lg">
+                🎓
+              </div>
+            </div>
+            <span class="absolute bottom-0 right-0 flex h-3.5 w-3.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-400 border-2 border-white"></span>
+            </span>
+          </div>
+
+          <div class="sb-profile-details flex flex-col items-center mt-2.5 text-center px-1">
+            <span id="stuProfileName" class="font-bold text-[14.5px] text-sky-950 tracking-tight line-clamp-1">
+              นายนักศึกษา ทดสอบระบบ
+            </span>
+            <div class="flex flex-wrap items-center justify-center gap-1 mt-1">
+              <span class="px-2 py-0.5 text-[9px] font-bold tracking-wider uppercase rounded-full bg-sky-500 text-white shadow-sm">
+                STUDENT
+              </span>
+              <span id="stuProfileEmail" class="text-[10px] font-semibold text-sky-800 truncate max-w-[165px]">
+                68219100001@sichontc.ac.th
+              </span>
+            </div>
+            <span id="stuProfileDept" class="text-[10.5px] text-sky-800/85 font-medium mt-1 line-clamp-1">
+              เทคโนโลยีธุรกิจดิจิทัล
+            </span>
+          </div>
+        </div>
+
+        <!-- Student Navigation Menu -->
+        <nav class="w-full space-y-1.5 pt-2 border-t border-white/70">
+          <button
+            data-stu-tab="new-order"
+            onclick="switchStudentTab('new-order')"
+            class="nav-btn nav-pill-active group relative w-full h-10 px-2.5 rounded-2xl text-xs font-semibold text-sky-950/85 hover:bg-white/75 border border-transparent flex items-center justify-between transition-all cursor-pointer"
+          >
+            <div class="nav-left flex items-center gap-3 min-w-0">
+              <span class="active-indicator w-1 h-4 rounded-full bg-sky-500 shadow-[0_0_8px_#0ea5e9] shrink-0"></span>
+              <div class="icon-box w-7 h-7 rounded-xl bg-sky-500 text-white flex items-center justify-center shrink-0 shadow-sm">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polyline points="6 9 6 2 18 2 18 9" />
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                  <rect x="6" y="14" width="12" height="8" />
+                </svg>
+              </div>
+              <span class="nav-label truncate">สั่งปริ้นเอกสารใหม่</span>
+            </div>
+            <span class="collapsed-tooltip opacity-0 pointer-events-none fixed left-24 px-2.5 py-1 rounded-xl bg-sky-950/90 text-xs text-white shadow-lg transition-all duration-150 -translate-x-1 z-50">
+              สั่งปริ้นเอกสารใหม่
+            </span>
+          </button>
+
+          <button
+            data-stu-tab="my-history"
+            onclick="switchStudentTab('my-history')"
+            class="nav-btn group relative w-full h-10 px-2.5 rounded-2xl text-xs font-semibold text-sky-950/85 hover:bg-white/75 border border-transparent flex items-center justify-between transition-all cursor-pointer"
+          >
+            <div class="nav-left flex items-center gap-3 min-w-0">
+              <span class="active-indicator hidden w-1 h-4 rounded-full bg-sky-500 shadow-[0_0_8px_#0ea5e9] shrink-0"></span>
+              <div class="icon-box relative w-7 h-7 rounded-xl bg-white/85 text-sky-600 flex items-center justify-center shrink-0 shadow-sm">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+                <span id="stuMiniHistoryBadge" class="mini-badge hidden absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-sky-500 text-white text-[9px] font-bold items-center justify-center shadow">
+                  0
+                </span>
+              </div>
+              <span class="nav-label truncate">ประวัติงานปริ้นของฉัน</span>
+            </div>
+            <div class="nav-meta shrink-0">
+              <span id="stuHistoryBadge" class="px-1.5 py-0.5 rounded-full bg-sky-500 text-white text-[10px] font-bold">
+                0
+              </span>
+            </div>
+            <span class="collapsed-tooltip opacity-0 pointer-events-none fixed left-24 px-2.5 py-1 rounded-xl bg-sky-950/90 text-xs text-white shadow-lg transition-all duration-150 -translate-x-1 z-50">
+              ประวัติงานปริ้นของฉัน
+            </span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bottom Live Printer Status Pill + Sign Out Button -->
+      <div class="w-full mt-4 space-y-2.5">
+        <div class="sb-bottom-widget relative w-full overflow-hidden rounded-[22px] border border-white/90 bg-gradient-to-br from-sky-700/90 via-sky-500/85 to-sky-400/90 backdrop-blur-md p-3.5 text-white shadow-lg shadow-sky-500/20">
+          <div class="relative z-10 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-300 animate-ping"></span>
+                <span class="text-[9px] font-bold tracking-wider uppercase text-sky-100">PRINTER ONLINE</span>
+              </div>
+              <span class="text-xs">🖨️</span>
+            </div>
+            <div class="sb-widget-text">
+              <div class="text-xs font-bold text-white truncate">Canon G3010 #01</div>
+              <div class="text-[10.5px] text-sky-100 mt-0.5">ศูนย์บริการงานพิมพ์ วท.สิชล</div>
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="signOutUser()"
+          class="nav-btn group relative w-full h-10 px-2.5 rounded-2xl text-xs font-semibold text-sky-950/80 hover:text-rose-600 hover:bg-rose-50/90 border border-transparent flex items-center justify-between transition-all duration-200 cursor-pointer"
+        >
+          <div class="nav-left flex items-center gap-3 min-w-0">
+            <div class="icon-box w-7 h-7 rounded-xl bg-white/85 group-hover:bg-rose-100 text-sky-600 group-hover:text-rose-600 flex items-center justify-center shrink-0 shadow-sm">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                <polyline points="16 17 21 12 16 7" />
+                <line x1="21" y1="12" x2="9" y2="12" />
+              </svg>
+            </div>
+            <span class="nav-label truncate">ออกจากระบบ (Sign Out)</span>
+          </div>
+          <span class="collapsed-tooltip opacity-0 pointer-events-none fixed left-24 px-2.5 py-1 rounded-xl bg-sky-950/90 text-xs text-white shadow-lg transition-all duration-150 -translate-x-1 z-50">
+            ออกจากระบบ (Sign Out)
+          </span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Student Main Content Area -->
+    <main class="flex-1 w-full min-w-0 space-y-5">
+
+      <!-- Floating Top Breadcrumb Bar -->
+      <div class="liquid-glass rounded-full px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 text-xs font-medium text-sky-900">
+          <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+          <span>Student Print Portal</span>
+          <span class="text-sky-400">/</span>
+          <span id="stuTopBreadcrumb" class="font-bold text-sky-700">สั่งปริ้นเอกสารใหม่</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1 rounded-full bg-white/85 border border-white text-emerald-700 text-[11px] font-semibold flex items-center gap-1.5 shadow-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            พร้อมรับคำสั่งพิมพ์อัตโนมัติ
+          </span>
+        </div>
+      </div>
+
+      <!-- STUDENT TAB 1: สั่งปริ้นเอกสารใหม่ -->
+      <section id="stu-tab-new-order" class="stu-panel space-y-5">
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+
+          <!-- Left 7 Cols: File Upload & Print Settings -->
+          <div class="xl:col-span-7 liquid-glass glare-surface rounded-[30px] p-5 sm:p-6 space-y-5">
+            <div class="relative z-10 space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/70 pb-3.5">
+                <div>
+                  <h2 class="text-lg font-bold text-sky-950">1. อัปโหลดไฟล์และตั้งค่าการพิมพ์</h2>
+                  <p class="text-xs text-sky-800/80">ลากไฟล์มาวางหรือคลิกเลือกไฟล์ ระบบสแกนและคำนวณราคาทันที</p>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-white/80 border border-white text-sky-700 text-[11px] font-semibold">
+                  PDF · DOCX · JPG · PNG
+                </span>
+              </div>
+
+              <!-- Drag & Drop Zone with Sweeping Laser Scan -->
+              <div
+                id="stuDropZone"
+                class="relative rounded-3xl border-2 border-dashed border-sky-400/75 bg-white/60 hover:bg-white/85 transition-all p-6 text-center cursor-pointer overflow-hidden group"
+              >
+                <div id="stuScanBeamContainer" class="pointer-events-none"></div>
+                <input id="stuFileInput" type="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" class="hidden" />
+
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-400 to-sky-600 text-white flex items-center justify-center mx-auto mb-2.5 shadow-md shadow-sky-400/30 group-hover:scale-105 transition-transform">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                  </svg>
+                </div>
+
+                <div id="stuDropFileName" class="text-sm font-bold text-sky-950">
+                  ลากไฟล์เอกสารมาวางที่นี่ หรือ คลิกเพื่อเลือกไฟล์
+                </div>
+                <div id="stuDropFileBadges" class="flex flex-wrap items-center justify-center gap-2 mt-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-semibold">
+                    ไฟล์ตัวอย่าง: รายงานโปรเจกต์จบ_ปวช3.pdf
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-white border border-sky-200 text-sky-700 text-[11px] font-medium">
+                    10 หน้า · พร้อมพิมพ์
+                  </span>
+                </div>
+              </div>
+
+              <!-- Interactive Print Configurator -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Color Mode -->
+                <div class="space-y-1.5">
+                  <label class="block text-xs font-bold text-sky-900">โหมดสีการพิมพ์</label>
+                  <div class="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      id="stuMode-bw"
+                      onclick="setStudentOption('colorMode', 'bw')"
+                      class="py-2.5 px-2.5 rounded-2xl border text-xs font-bold transition-all cursor-pointer bg-sky-600 text-white border-sky-600 shadow-sm"
+                    >
+                      ⚫ ขาว-ดำ (<span class="cfg-bw-txt">1</span>฿)
+                    </button>
+                    <button
+                      type="button"
+                      id="stuMode-color"
+                      onclick="setStudentOption('colorMode', 'color')"
+                      class="py-2.5 px-2.5 rounded-2xl border text-xs font-bold transition-all cursor-pointer bg-white/80 text-sky-900 border-white hover:bg-white"
+                    >
+                      🌈 พิมพ์สี (<span class="cfg-color-txt">5</span>฿)
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Paper Size -->
+                <div class="space-y-1.5">
+                  <label class="block text-xs font-bold text-sky-900">ขนาดกระดาษ</label>
+                  <div class="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      id="stuSize-A4"
+                      onclick="setStudentOption('paperSize', 'A4')"
+                      class="py-2.5 px-2.5 rounded-2xl border text-xs font-bold transition-all cursor-pointer bg-sky-600 text-white border-sky-600 shadow-sm"
+                    >
+                      📄 ขนาด A4
+                    </button>
+                    <button
+                      type="button"
+                      id="stuSize-A3"
+                      onclick="setStudentOption('paperSize', 'A3')"
+                      class="py-2.5 px-2.5 rounded-2xl border text-xs font-bold transition-all cursor-pointer bg-white/80 text-sky-900 border-white hover:bg-white"
+                    >
+                      📰 A3 (+<span class="cfg-a3-txt">2</span>฿)
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Sides -->
+                <div class="space-y-1.5">
+                  <label class="block text-xs font-bold text-sky-900">รูปแบบการพิมพ์</label>
+                  <div class="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      id="stuSide-single"
+                      onclick="setStudentOption('sides', 'single')"
+                      class="py-2.5 px-2.5 rounded-2xl border text-xs font-bold transition-all cursor-pointer bg-sky-600 text-white border-sky-600 shadow-sm"
+                    >
+                      หน้าเดียว
+                    </button>
+                    <button
+                      type="button"
+                      id="stuSide-duplex"
+                      onclick="setStudentOption('sides', 'duplex')"
+                      class="py-2.5 px-2.5 rounded-2xl border text-xs font-bold transition-all cursor-pointer bg-white/80 text-sky-900 border-white hover:bg-white"
+                    >
+                      หน้า-หลัง (-<span class="cfg-duplex-txt">10</span>%)
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Pages & Copies -->
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div class="space-y-1.5">
+                    <label for="stuInputPages" class="block text-xs font-bold text-sky-900">จำนวนหน้า</label>
+                    <input
+                      id="stuInputPages"
+                      type="number"
+                      min="1"
+                      max="500"
+                      value="10"
+                      class="w-full h-10 px-3 rounded-2xl bg-white/85 focus:bg-white border border-white focus:border-sky-500 text-sm font-bold text-sky-950 outline-none shadow-sm"
+                    />
+                  </div>
+                  <div class="space-y-1.5">
+                    <label for="stuInputCopies" class="block text-xs font-bold text-sky-900">จำนวนชุด</label>
+                    <input
+                      id="stuInputCopies"
+                      type="number"
+                      min="1"
+                      max="100"
+                      value="1"
+                      class="w-full h-10 px-3 rounded-2xl bg-white/85 focus:bg-white border border-white focus:border-sky-500 text-sm font-bold text-sky-950 outline-none shadow-sm"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 5 Cols: 3D Tilting Live Paper Preview Card + Price & Pay CTA -->
+          <div class="xl:col-span-5 liquid-glass glare-surface rounded-[30px] p-5 sm:p-6 flex flex-col justify-between space-y-5">
+            <div class="relative z-10 space-y-4">
+              <div class="flex items-center justify-between border-b border-white/70 pb-3">
+                <h2 class="text-base sm:text-lg font-bold text-sky-950">2. ตัวอย่างหน้ากระดาษ 3 มิติ</h2>
+                <span id="stuPreviewBadge" class="px-2.5 py-0.5 rounded-full bg-sky-600 text-white text-[11px] font-bold">
+                  A4 · ขาว-ดำ
+                </span>
+              </div>
+
+              <!-- 3D Paper Mockup Stage -->
+              <div class="paper-stage relative min-h-[296px] rounded-3xl bg-gradient-to-b from-sky-100/75 to-white/75 border border-white flex flex-col items-center justify-center p-4 overflow-hidden">
+                <div class="absolute inset-0 opacity-40 pointer-events-none" style="background-image: radial-gradient(#38bdf8 1px, transparent 1px); background-size: 16px 16px;"></div>
+
+                <div id="stuLivePaper" class="paper-sheet is-bw size-a4 relative bg-white rounded-xl shadow-[0_16px_34px_rgba(2,132,199,0.20)] border border-sky-200/80 p-3.5 flex flex-col justify-between z-10 cursor-pointer" title="เลื่อนเมาส์เพื่อเอียงดูมุมมอง 3 มิติ">
+                  <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                      <div class="w-6 h-6 rounded-lg bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center text-[9px] font-bold text-white">
+                        STC
+                      </div>
+                      <span id="stuPaperSideTag" class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 text-[8px] font-bold">
+                        หน้า 1 / หน้าเดียว
+                      </span>
+                    </div>
+
+                    <div class="h-2.5 w-3/4 rounded-full bg-gradient-to-r from-sky-500 via-indigo-500 to-cyan-400"></div>
+                    <div class="h-1.5 w-1/2 rounded-full bg-slate-300"></div>
+
+                    <div class="p-2 rounded-lg bg-gradient-to-r from-sky-100 via-amber-100 to-rose-100 border border-sky-200/60 flex items-end justify-around h-14">
+                      <div class="w-2.5 h-6 rounded-t bg-sky-500"></div>
+                      <div class="w-2.5 h-10 rounded-t bg-emerald-500"></div>
+                      <div class="w-2.5 h-8 rounded-t bg-amber-500"></div>
+                      <div class="w-2.5 h-11 rounded-t bg-rose-500"></div>
+                    </div>
+
+                    <div class="space-y-1 pt-1">
+                      <div class="h-1.5 w-full rounded bg-slate-200"></div>
+                      <div class="h-1.5 w-11/12 rounded bg-slate-200"></div>
+                      <div class="h-1.5 w-4/5 rounded bg-slate-200"></div>
+                    </div>
+                  </div>
+
+                  <div class="pt-1.5 border-t border-slate-100 flex items-center justify-between text-[8px] font-semibold text-slate-500">
+                    <span id="stuPaperFileFooter" class="truncate max-w-[105px]">รายงานโปรเจกต์จบ_ปวช3.pdf</span>
+                    <span id="stuPaperPageFooter">10 หน้า</span>
+                  </div>
+                </div>
+
+                <div id="stuDuplexPill" class="hidden mt-2.5 px-3 py-0.5 rounded-full bg-white/90 border border-sky-200 text-[10.5px] font-semibold text-sky-800 z-10">
+                  🔄 พิมพ์ 2 หน้าอัตโนมัติ (ลด <span class="cfg-duplex-txt">10</span>%)
+                </div>
+              </div>
+
+              <!-- Real-time Price Breakdown -->
+              <div class="p-4 rounded-2xl bg-white/75 border border-white space-y-2 text-xs shadow-sm">
+                <div class="flex justify-between text-sky-900">
+                  <span>รายละเอียดการพิมพ์:</span>
+                  <span id="stuCalcSpec" class="font-bold">ขาว-ดำ · A4 · หน้าเดียว</span>
+                </div>
+                <div class="flex justify-between text-sky-900">
+                  <span>จำนวนทั้งหมด:</span>
+                  <span id="stuCalcQty" class="font-semibold">10 หน้า × 1 ชุด (10 แผ่น)</span>
+                </div>
+                <div class="pt-2 border-t border-sky-200/70 flex items-center justify-between">
+                  <span class="text-sm font-bold text-sky-950">ยอดชำระสุทธิ:</span>
+                  <span id="stuCalcTotal" class="text-2xl font-bold text-sky-600 transition-transform duration-200">
+                    10.00 ฿
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onclick="openPromptPayModal()"
+              class="relative z-10 w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-600 hover:to-sky-700 text-white text-sm font-bold shadow-lg shadow-sky-500/30 transition-all cursor-pointer flex items-center justify-center gap-2"
+            >
+              <span>ชำระเงินผ่าน QR Code พร้อมเพย์</span>
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- STUDENT TAB 2: ประวัติงานปริ้นของฉัน -->
+      <section id="stu-tab-my-history" class="stu-panel hidden space-y-5">
+        <div class="liquid-glass rounded-[30px] p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/70 pb-4">
+            <div>
+              <h2 class="text-lg sm:text-xl font-bold text-sky-950">ประวัติงานปริ้นของฉัน</h2>
+              <p class="text-xs text-sky-800/80">ตรวจสอบสถานะงานพิมพ์แบบเรียลไทม์ หรือยกเลิกรายการที่รอดำเนินการ</p>
+            </div>
+            <button
+              type="button"
+              onclick="switchStudentTab('new-order')"
+              class="px-4 py-2 rounded-full bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm cursor-pointer"
+            >
+              + สั่งปริ้นเอกสารใหม่
+            </button>
+          </div>
+
+          <div id="stuHistoryList" class="space-y-4">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ========================================================================
+       3. EXCLUSIVE ADMIN CONTROL CENTER VIEW (HIDDEN UNTIL ADMIN AUTHENTICATED)
+       ======================================================================== -->
+  <div id="adminPortalShell" class="hidden relative z-10 min-h-screen w-full max-w-[1440px] mx-auto p-3 sm:p-5 lg:p-6 flex flex-col lg:flex-row items-start gap-5 lg:gap-6">
+
+    <!-- Admin Left Collapsible Curved Sidebar (276px <-> 74px) -->
+    <aside
+      id="adminSidebar"
+      class="curved-sidebar lg:sticky lg:top-5 p-3.5 flex flex-col justify-between select-none shrink-0 mx-auto lg:mx-0"
+    >
+      <div class="w-full">
+        <!-- Header & Collapse Button -->
+        <div class="sb-header-row flex items-center justify-between px-1.5 pt-0.5 pb-3 border-b border-white/70">
+          <div class="sb-brand-group flex items-center gap-2.5 overflow-hidden">
+            <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-sky-500 to-sky-700 text-white flex items-center justify-center shadow-md shadow-sky-500/30 shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <div class="leading-tight">
+              <span class="block font-bold text-[15px] tracking-tight text-sky-950 whitespace-nowrap">SichonAdmin</span>
+              <span class="block text-[9.5px] font-medium text-sky-700 whitespace-nowrap">ศูนย์ควบคุมผู้ดูแลระบบ</span>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="toggleSidebar('adminSidebar')"
+            title="ย่อ / ขยายแถบเมนู"
+            class="w-8 h-8 rounded-xl bg-white/75 hover:bg-white active:scale-95 border border-white flex items-center justify-center text-sky-700 hover:text-sky-950 shadow-sm transition-all duration-200 shrink-0 cursor-pointer"
+          >
+            <svg class="sb-toggle-icon w-4 h-4 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M13 17l5-5-5-5" />
+              <path d="M6 17V7" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Admin Profile Badge -->
+        <div class="flex flex-col items-center justify-center pt-4 pb-3.5 w-full">
+          <div class="relative flex items-center justify-center">
+            <div class="w-[52px] h-[52px] rounded-full p-[2.5px] bg-gradient-to-b from-sky-500 to-white shadow-[0_6px_18px_rgba(14,165,233,0.24)]">
+              <div class="w-full h-full rounded-full bg-gradient-to-br from-sky-100 to-sky-200 flex items-center justify-center text-sky-800 font-bold text-lg">
+                🛡️
+              </div>
+            </div>
+            <span class="absolute bottom-0 right-0 flex h-3.5 w-3.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-400 border-2 border-white"></span>
+            </span>
+          </div>
+
+          <div class="sb-profile-details flex flex-col items-center mt-2.5 text-center px-1">
+            <span id="admProfileName" class="font-bold text-[14.5px] text-sky-950 tracking-tight line-clamp-1">
+              ผู้ดูแลระบบ (แอดมิน)
+            </span>
+            <div class="flex flex-wrap items-center justify-center gap-1 mt-1">
+              <span class="px-2 py-0.5 text-[9px] font-bold tracking-wider uppercase rounded-full bg-sky-700 text-white shadow-sm">
+                ADMIN
+              </span>
+              <span id="admProfileEmail" class="text-[10px] font-semibold text-sky-800 truncate max-w-[165px]">
+                68219100022@sichontc.ac.th
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Navigation Menu (3 Tabs) -->
+        <nav class="w-full space-y-1.5 pt-2 border-t border-white/70">
+          <button
+            data-adm-tab="queue-engine"
+            onclick="switchAdminTab('queue-engine')"
+            class="nav-btn nav-pill-active group relative w-full h-10 px-2.5 rounded-2xl text-xs font-semibold text-sky-950/85 hover:bg-white/75 border border-transparent flex items-center justify-between transition-all cursor-pointer"
+          >
+            <div class="nav-left flex items-center gap-3 min-w-0">
+              <span class="active-indicator w-1 h-4 rounded-full bg-sky-500 shadow-[0_0_8px_#0ea5e9] shrink-0"></span>
+              <div class="icon-box relative w-7 h-7 rounded-xl bg-sky-500 text-white flex items-center justify-center shrink-0 shadow-sm">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                  <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                </svg>
+                <span id="admMiniQueueBadge" class="mini-badge hidden absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-sky-600 text-white text-[9px] font-bold items-center justify-center shadow">
+                  0
+                </span>
+              </div>
+              <span class="nav-label truncate">คิวงานปริ้น &amp; Auto-Print</span>
+            </div>
+            <div class="nav-meta shrink-0">
+              <span id="admQueueBadge" class="px-1.5 py-0.5 rounded-full bg-sky-600 text-white text-[10px] font-bold">
+                0
+              </span>
+            </div>
+            <span class="collapsed-tooltip opacity-0 pointer-events-none fixed left-24 px-2.5 py-1 rounded-xl bg-sky-950/90 text-xs text-white shadow-lg transition-all duration-150 -translate-x-1 z-50">
+              คิวงานปริ้น &amp; Auto-Print
+            </span>
+          </button>
+
+          <button
+            data-adm-tab="user-db"
+            onclick="switchAdminTab('user-db')"
+            class="nav-btn group relative w-full h-10 px-2.5 rounded-2xl text-xs font-semibold text-sky-950/85 hover:bg-white/75 border border-transparent flex items-center justify-between transition-all cursor-pointer"
+          >
+            <div class="nav-left flex items-center gap-3 min-w-0">
+              <span class="active-indicator hidden w-1 h-4 rounded-full bg-sky-500 shadow-[0_0_8px_#0ea5e9] shrink-0"></span>
+              <div class="icon-box relative w-7 h-7 rounded-xl bg-white/85 text-sky-600 flex items-center justify-center shrink-0 shadow-sm">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+                <span id="admMiniUserBadge" class="mini-badge hidden absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-sky-500 text-white text-[9px] font-bold items-center justify-center shadow">
+                  0
+                </span>
+              </div>
+              <span class="nav-label truncate">ฐานข้อมูลบัญชี @sichontc.ac.th</span>
+            </div>
+            <div class="nav-meta shrink-0">
+              <span id="admUserBadge" class="px-1.5 py-0.5 rounded-full bg-sky-500 text-white text-[10px] font-bold">
+                0
+              </span>
+            </div>
+            <span class="collapsed-tooltip opacity-0 pointer-events-none fixed left-24 px-2.5 py-1 rounded-xl bg-sky-950/90 text-xs text-white shadow-lg transition-all duration-150 -translate-x-1 z-50">
+              ฐานข้อมูลบัญชี @sichontc.ac.th
+            </span>
+          </button>
+
+          <button
+            data-adm-tab="pricing-settings"
+            onclick="switchAdminTab('pricing-settings')"
+            class="nav-btn group relative w-full h-10 px-2.5 rounded-2xl text-xs font-semibold text-sky-950/85 hover:bg-white/75 border border-transparent flex items-center justify-between transition-all cursor-pointer"
+          >
+            <div class="nav-left flex items-center gap-3 min-w-0">
+              <span class="active-indicator hidden w-1 h-4 rounded-full bg-sky-500 shadow-[0_0_8px_#0ea5e9] shrink-0"></span>
+              <div class="icon-box w-7 h-7 rounded-xl bg-white/85 text-sky-600 flex items-center justify-center shrink-0 shadow-sm">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="12" cy="12" r="3" />
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                </svg>
+              </div>
+              <span class="nav-label truncate">ตั้งค่าราคาและเครื่องปริ้น</span>
+            </div>
+            <span class="collapsed-tooltip opacity-0 pointer-events-none fixed left-24 px-2.5 py-1 rounded-xl bg-sky-950/90 text-xs text-white shadow-lg transition-all duration-150 -translate-x-1 z-50">
+              ตั้งค่าราคาและเครื่องปริ้น
+            </span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bottom Auto-Print Status Badge + Sign Out Button -->
+      <div class="w-full mt-4 space-y-2.5">
+        <div class="sb-bottom-widget relative w-full overflow-hidden rounded-[22px] border border-white/90 bg-gradient-to-br from-sky-800/90 via-sky-600/85 to-sky-500/90 backdrop-blur-md p-3.5 text-white shadow-lg shadow-sky-500/20">
+          <div class="relative z-10 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-300 animate-ping"></span>
+                <span id="admSidebarAutoTag" class="text-[9px] font-bold tracking-wider uppercase text-sky-100">AUTO-PRINT ON</span>
+              </div>
+              <span class="text-xs">⚡</span>
+            </div>
+            <div class="sb-widget-text">
+              <div class="text-xs font-bold text-white truncate">Canon G3010 #01</div>
+              <div class="text-[10.5px] text-sky-100 mt-0.5">ระบบพร้อมพิมพ์อัตโนมัติ</div>
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="signOutUser()"
+          class="nav-btn group relative w-full h-10 px-2.5 rounded-2xl text-xs font-semibold text-sky-950/80 hover:text-rose-600 hover:bg-rose-50/90 border border-transparent flex items-center justify-between transition-all duration-200 cursor-pointer"
+        >
+          <div class="nav-left flex items-center gap-3 min-w-0">
+            <div class="icon-box w-7 h-7 rounded-xl bg-white/85 group-hover:bg-rose-100 text-sky-600 group-hover:text-rose-600 flex items-center justify-center shrink-0 shadow-sm">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                <polyline points="16 17 21 12 16 7" />
+                <line x1="21" y1="12" x2="9" y2="12" />
+              </svg>
+            </div>
+            <span class="nav-label truncate">ออกจากระบบ (Sign Out)</span>
+          </div>
+          <span class="collapsed-tooltip opacity-0 pointer-events-none fixed left-24 px-2.5 py-1 rounded-xl bg-sky-950/90 text-xs text-white shadow-lg transition-all duration-150 -translate-x-1 z-50">
+            ออกจากระบบ (Sign Out)
+          </span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Admin Main Content Area -->
+    <main class="flex-1 w-full min-w-0 space-y-5">
+
+      <!-- Top Floating Breadcrumb -->
+      <div class="liquid-glass rounded-full px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 text-xs font-medium text-sky-900">
+          <span class="w-2 h-2 rounded-full bg-sky-600"></span>
+          <span>Admin Control Center</span>
+          <span class="text-sky-400">/</span>
+          <span id="admTopBreadcrumb" class="font-bold text-sky-700">คิวงานปริ้น &amp; Auto-Print</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1 rounded-full bg-white/85 border border-white text-emerald-700 text-[11px] font-semibold flex items-center gap-1.5 shadow-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            เชื่อมต่อฐานข้อมูล sichon_print_unified_db_v6
+          </span>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 1: คิวงานปริ้น & Auto-Print -->
+      <section id="adm-tab-queue-engine" class="adm-panel space-y-5">
+
+        <!-- 4 Glass KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div class="liquid-glass-card glare-surface rounded-[26px] p-5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-sky-800/80">รายได้รวมทั้งหมด</span>
+              <span class="w-8 h-8 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-sm">💰</span>
+            </div>
+            <div id="admKpiRevenue" class="text-2xl sm:text-3xl font-bold text-sky-600 mt-2">0.00 ฿</div>
+            <div class="text-[11px] text-emerald-700 font-semibold mt-1">✓ ชำระผ่าน QR PromptPay</div>
+          </div>
+
+          <div class="liquid-glass-card glare-surface rounded-[26px] p-5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-sky-800/80">งานรอดำเนินการ</span>
+              <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-sm">⏳</span>
+            </div>
+            <div id="admKpiPending" class="text-2xl sm:text-3xl font-bold text-sky-950 mt-2">0 งาน</div>
+            <div class="text-[11px] text-sky-700 font-medium mt-1">รอตรวจสอบ / กำลังปริ้น</div>
+          </div>
+
+          <div class="liquid-glass-card glare-surface rounded-[26px] p-5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-sky-800/80">พิมพ์เสร็จสิ้นแล้ว</span>
+              <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-sm">✅</span>
+            </div>
+            <div id="admKpiCompleted" class="text-2xl sm:text-3xl font-bold text-emerald-600 mt-2">0 งาน</div>
+            <div class="text-[11px] text-sky-700 font-medium mt-1">พร้อมส่งมอบให้นักศึกษา</div>
+          </div>
+
+          <div class="liquid-glass-card glare-surface rounded-[26px] p-5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-sky-800/80">จำนวนบัญชีในระบบ</span>
+              <span class="w-8 h-8 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-sm">👥</span>
+            </div>
+            <div id="admKpiUsers" class="text-2xl sm:text-3xl font-bold text-sky-950 mt-2">0 บัญชี</div>
+            <div class="text-[11px] text-sky-700 font-medium mt-1">โดเมน @sichontc.ac.th</div>
+          </div>
+        </div>
+
+        <!-- Middle Row: Interactive Daily Revenue Bar Chart + Auto-Print Engine Toggle -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+          <div class="xl:col-span-7 liquid-glass glare-surface rounded-[28px] p-5 sm:p-6 flex flex-col justify-between space-y-4">
+            <div class="relative z-10 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base font-bold text-sky-950">กราฟรายได้รายวัน (Daily Revenue)</h2>
+                <p class="text-xs text-sky-800/80">สรุปยอดค่าบริการงานพิมพ์ประจำสัปดาห์ (อัปเดตสดตามบิลล่าสุด)</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-white/80 border border-white text-sky-700 text-[11px] font-bold">
+                สัปดาห์ปัจจุบัน
+              </span>
+            </div>
+
+            <div id="admRevenueChart" class="relative z-10 h-36 pt-4 px-2 flex items-end justify-between gap-3">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div class="xl:col-span-5 liquid-glass glare-surface rounded-[28px] p-5 sm:p-6 flex flex-col justify-between space-y-4">
+            <div class="relative z-10 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-9 h-9 rounded-2xl bg-sky-600 text-white flex items-center justify-center text-base shadow-md">⚡</span>
+                  <div>
+                    <h2 class="text-base font-bold text-sky-950">Auto-Print Engine</h2>
+                    <p class="text-[11px] text-sky-800/80">ส่งงานพิมพ์เข้าเครื่องปริ้นอัตโนมัติ</p>
+                  </div>
+                </div>
+
+                <label class="relative inline-flex items-center cursor-pointer">
+                  <input type="checkbox" id="admAutoPrintToggle" checked class="sr-only peer" />
+                  <div class="w-12 h-7 bg-sky-200/90 rounded-full peer peer-checked:after:translate-x-5 after:content-[''] after:absolute after:top-[4px] after:left-[4px] after:bg-white after:border-sky-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-sky-600 shadow-inner"></div>
+                </label>
+              </div>
+
+              <div class="relative p-4 rounded-2xl bg-white/75 border border-white space-y-2.5 overflow-hidden">
+                <div id="admSpoolerLaser" class="hidden absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-sky-400 via-cyan-300 to-sky-600 printer-laser-sweep"></div>
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-bold text-sky-950">สถานะเครื่องยนต์:</span>
+                  <span id="admEnginePill" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[11px]">
+                    ● เปิดใช้งาน (Auto-Print ON)
+                  </span>
+                </div>
+                <div class="space-y-1">
+                  <div class="flex justify-between text-[11px] text-sky-900">
+                    <span>Printer Spooler Queue</span>
+                    <span id="admSpoolerPctLabel" class="font-bold text-sky-700">พร้อมทำงาน (Standby)</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-sky-100 overflow-hidden">
+                    <div id="admSpoolerBar" class="h-full rounded-full bg-gradient-to-r from-sky-500 to-cyan-400 transition-all duration-300" style="width: 100%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Print Queue Table -->
+        <div class="liquid-glass rounded-[28px] p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-white/70 pb-4">
+            <div>
+              <h2 class="text-lg font-bold text-sky-950">คิวงานสั่งปริ้นทั้งหมด (Live Print Queue)</h2>
+              <p class="text-xs text-sky-800/80">ตรวจสอบสลิป สั่งพิมพ์ทันที (Print Now) และยืนยันเสร็จสิ้น (Complete)</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <input
+                id="admQueueSearchInput"
+                type="text"
+                placeholder="🔍 ค้นหาบิล / อีเมล / ไฟล์..."
+                class="h-9 px-3.5 rounded-full bg-white/85 focus:bg-white border border-white focus:border-sky-500 text-xs text-sky-950 outline-none w-52 shadow-sm"
+              />
+              <div class="flex items-center gap-1 p-1 rounded-full bg-white/65 border border-white">
+                <button type="button" id="qFilter-all" onclick="setAdmQueueFilter('all')" class="px-3 py-1 rounded-full text-xs font-bold bg-sky-600 text-white cursor-pointer">ทั้งหมด</button>
+                <button type="button" id="qFilter-pending" onclick="setAdmQueueFilter('pending')" class="px-3 py-1 rounded-full text-xs font-semibold text-sky-900 hover:bg-white/80 cursor-pointer">รอดำเนินการ</button>
+                <button type="button" id="qFilter-completed" onclick="setAdmQueueFilter('completed')" class="px-3 py-1 rounded-full text-xs font-semibold text-sky-900 hover:bg-white/80 cursor-pointer">เสร็จสิ้น</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-white/85 text-[11px] font-bold text-sky-800 uppercase">
+                  <th class="py-3 px-3">รหัสบิล</th>
+                  <th class="py-3 px-3">ผู้สั่งพิมพ์ (@sichontc.ac.th)</th>
+                  <th class="py-3 px-3">ไฟล์ &amp; สเปกการพิมพ์</th>
+                  <th class="py-3 px-3">ยอดชำระ</th>
+                  <th class="py-3 px-3">สถานะ</th>
+                  <th class="py-3 px-3 text-right">การจัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="admQueueTableBody" class="divide-y divide-white/65 text-xs">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ADMIN TAB 2: ฐานข้อมูลบัญชี @sichontc.ac.th (CRUD) -->
+      <section id="adm-tab-user-db" class="adm-panel hidden space-y-5">
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+
+          <!-- Left 4 Cols: Add New Account Form -->
+          <div class="xl:col-span-4 liquid-glass glare-surface rounded-[28px] p-5 sm:p-6 space-y-4">
+            <div class="relative z-10 border-b border-white/70 pb-3">
+              <h2 class="text-base font-bold text-sky-950">+ เพิ่มบัญชีใหม่ (@sichontc.ac.th)</h2>
+              <p class="text-xs text-sky-800/80">เพิ่มข้อมูลนักศึกษาหรือผู้ดูแลระบบลงฐานข้อมูล</p>
+            </div>
+
+            <form id="admAddUserForm" class="relative z-10 space-y-3">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between">
+                  <label for="admNewId" class="block text-xs font-bold text-sky-900">รหัสประจำตัว 11 หลัก / อีเมล</label>
+                  <span id="admNewEmailPreview" class="text-[10.5px] font-semibold text-sky-700 bg-white/85 px-2 py-0.5 rounded-full">
+                    @sichontc.ac.th
+                  </span>
+                </div>
+                <input
+                  id="admNewId"
+                  type="text"
+                  required
+                  placeholder="เช่น 68219100008"
+                  class="w-full h-10 px-3.5 rounded-2xl bg-white/85 focus:bg-white border border-white focus:border-sky-500 text-xs font-semibold text-sky-950 outline-none"
+                />
+              </div>
+
+              <div class="space-y-1">
+                <label for="admNewName" class="block text-xs font-bold text-sky-900">ชื่อ - นามสกุล</label>
+                <input
+                  id="admNewName"
+                  type="text"
+                  required
+                  placeholder="เช่น นางสาวกานดา ใจดี"
+                  class="w-full h-10 px-3.5 rounded-2xl bg-white/85 focus:bg-white border border-white focus:border-sky-500 text-xs text-sky-950 outline-none"
+                />
+              </div>
+
+              <div class="space-y-1">
+                <label for="admNewDept" class="block text-xs font-bold text-sky-900">แผนกวิชา</label>
+                <input
+                  id="admNewDept"
+                  type="text"
+                  required
+                  value="เทคโนโลยีธุรกิจดิจิทัล"
+                  class="w-full h-10 px-3.5 rounded-2xl bg-white/85 focus:bg-white border border-white focus:border-sky-500 text-xs text-sky-950 outline-none"
+                />
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="space-y-1">
+                  <label for="admNewPass" class="block text-xs font-bold text-sky-900">รหัสผ่าน</label>
+                  <input
+                    id="admNewPass"
+                    type="text"
+                    required
+                    value="123456"
+                    class="w-full h-10 px-3 rounded-2xl bg-white/85 focus:bg-white border border-white focus:border-sky-500 text-xs font-mono font-bold text-sky-950 outline-none"
+                  />
+                </div>
+                <div class="space-y-1">
+                  <label for="admNewRole" class="block text-xs font-bold text-sky-900">สิทธิ์ (Role)</label>
+                  <select
+                    id="admNewRole"
+                    class="w-full h-10 px-3 rounded-2xl bg-white/85 focus:bg-white border border-white focus:border-sky-500 text-xs font-bold text-sky-950 outline-none"
+                  >
+                    <option value="student" selected>นักศึกษา (Student)</option>
+                    <option value="admin">แอดมิน (Admin)</option>
+                  </select>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full py-2.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-md shadow-sky-500/20 transition-colors cursor-pointer mt-1"
+              >
+                ✓ บันทึกลงฐานข้อมูล
+              </button>
+            </form>
+          </div>
+
+          <!-- Right 8 Cols: User Database Table -->
+          <div class="xl:col-span-8 liquid-glass rounded-[28px] p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/70 pb-3.5">
+              <div>
+                <h2 class="text-base sm:text-lg font-bold text-sky-950">ฐานข้อมูลบัญชี @sichontc.ac.th</h2>
+                <p id="admUsersSubtitle" class="text-xs text-sky-800/80">สลับสิทธิ์ Admin/Student รีเซ็ตรหัสผ่าน หรือลบบัญชี</p>
+              </div>
+              <input
+                id="admUserSearchInput"
+                type="text"
+                placeholder="🔍 ค้นหาอีเมล, ชื่อ หรือแผนกวิชา..."
+                class="h-9 px-4 rounded-full bg-white/85 focus:bg-white border border-white focus:border-sky-500 text-xs text-sky-950 outline-none w-64 max-w-full shadow-sm"
+              />
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-white/85 text-[11px] font-bold text-sky-800 uppercase">
+                    <th class="py-2.5 px-3">อีเมลวิทยาลัย</th>
+                    <th class="py-2.5 px-3">ชื่อ - นามสกุล</th>
+                    <th class="py-2.5 px-3">แผนกวิชา</th>
+                    <th class="py-2.5 px-3">รหัสผ่าน</th>
+                    <th class="py-2.5 px-3">สิทธิ์</th>
+                    <th class="py-2.5 px-3 text-right">จัดการบัญชี</th>
+                  </tr>
+                </thead>
+                <tbody id="admUsersTableBody" class="divide-y divide-white/65 text-xs">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ADMIN TAB 3: ตั้งค่าราคาและเครื่องปริ้น -->
+      <section id="adm-tab-pricing-settings" class="adm-panel hidden space-y-5">
+        <div class="liquid-glass glare-surface rounded-[28px] p-5 sm:p-7 max-w-2xl space-y-5">
+          <div class="relative z-10 border-b border-white/70 pb-4">
+            <h2 class="text-lg sm:text-xl font-bold text-sky-950">ตั้งค่าราคาและเครื่องปริ้น</h2>
+            <p class="text-xs text-sky-800/80 mt-0.5">
+              ค่าบริการที่บันทึกจะอัปเดตไปยังตัวคำนวณราคาของนักศึกษาทันที
+            </p>
+          </div>
+
+          <form id="admSettingsForm" class="relative z-10 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="space-y-1.5">
+                <label for="setBwPrice" class="block text-xs font-bold text-sky-900">ราคาพิมพ์ขาว-ดำ (บาท / หน้า)</label>
+                <input
+                  id="setBwPrice"
+                  type="number"
+                  step="0.5"
+                  min="0.5"
+                  max="100"
+                  required
+                  class="w-full h-11 px-4 rounded-2xl bg-white/85 focus:bg-white border border-white focus:border-sky-500 text-sm font-bold text-sky-950 outline-none shadow-sm"
+                />
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="setColorPrice" class="block text-xs font-bold text-sky-900">ราคาพิมพ์สี (บาท / หน้า)</label>
+                <input
+                  id="setColorPrice"
+                  type="number"
+                  step="0.5"
+                  min="1"
+                  max="200"
+                  required
+                  class="w-full h-11 px-4 rounded-2xl bg-white/85 focus:bg-white border border-white focus:border-sky-500 text-sm font-bold text-sky-950 outline-none shadow-sm"
+                />
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="setA3Surcharge" class="block text-xs font-bold text-sky-900">ค่าบริการกระดาษ A3 เพิ่มเติม (+บาท / หน้า)</label>
+                <input
+                  id="setA3Surcharge"
+                  type="number"
+                  step="0.5"
+                  min="0"
+                  max="100"
+                  required
+                  class="w-full h-11 px-4 rounded-2xl bg-white/85 focus:bg-white border border-white focus:border-sky-500 text-sm font-bold text-sky-950 outline-none shadow-sm"
+                />
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="setDuplexDiscountPct" class="block text-xs font-bold text-sky-900">ส่วนลดพิมพ์หน้า-หลัง (%)</label>
+                <input
+                  id="setDuplexDiscountPct"
+                  type="number"
+                  step="1"
+                  min="0"
+                  max="50"
+                  required
+                  class="w-full h-11 px-4 rounded-2xl bg-white/85 focus:bg-white border border-white focus:border-sky-500 text-sm font-bold text-sky-950 outline-none shadow-sm"
+                />
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <button
+                type="submit"
+                class="px-6 py-3 rounded-full bg-gradient-to-r from-sky-500 to-sky-700 hover:from-sky-600 hover:to-sky-800 text-white text-xs font-bold shadow-lg shadow-sky-500/25 cursor-pointer"
+              >
+                ✓ บันทึกการตั้งค่าราคาทั้งหมด
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ========================================================================
+       MODALS: PROMPTPAY QR CODE (STUDENT) & SLIP INSPECTION (ADMIN)
+       ======================================================================== -->
+  <!-- Student PromptPay QR Payment Modal -->
+  <div id="promptPayModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-sky-950/40 backdrop-blur-md p-4">
+    <div class="liquid-glass rounded-[32px] p-6 sm:p-7 max-w-md w-full shadow-2xl space-y-4 text-center relative">
+      <div class="flex items-center justify-between border-b border-white/70 pb-3">
+        <div class="text-left">
+          <span class="text-[10px] font-bold tracking-wider uppercase text-sky-600">THAI QR PAYMENT · PROMPTPAY</span>
+          <h3 id="qrBillHeader" class="text-base font-bold text-sky-950">ชำระเงินรายการ #STC-100001</h3>
+        </div>
+        <button type="button" onclick="closePromptPayModal()" class="w-8 h-8 rounded-full bg-white/85 hover:bg-white text-sky-800 text-xs font-bold cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between px-4 py-2.5 rounded-2xl bg-white/80 border border-white">
+        <div class="text-left">
+          <div class="text-[10.5px] text-sky-700">ยอดที่ต้องชำระ</div>
+          <div id="qrAmountText" class="text-xl font-bold text-sky-600">10.00 ฿</div>
+        </div>
+        <div class="text-right">
+          <div class="text-[10.5px] text-sky-700">เหลือเวลาสแกน</div>
+          <div id="qrTimerText" class="text-sm font-bold font-mono text-rose-600">05:00</div>
+        </div>
+      </div>
+
+      <!-- Crisp SVG QR Code with Laser Scanner Line -->
+      <div class="relative mx-auto w-48 h-48 p-3 rounded-3xl bg-white border-2 border-sky-300 shadow-inner flex items-center justify-center overflow-hidden">
+        <div class="qr-laser-line"></div>
+        <svg class="w-full h-full text-sky-950" viewBox="0 0 120 120" fill="currentColor">
+          <path d="M10 10h30v30H10V10zm5 5v20h20V15H15zm5 5h10v10H20V20z" />
+          <path d="M80 10h30v30H80V10zm5 5v20h20V15H85zm5 5h10v10H90V20z" />
+          <path d="M10 80h30v30H10V80zm5 5v20h20V85H15zm5 5h10v10H20V90z" />
+          <rect x="48" y="10" width="6" height="6" />
+          <rect x="60" y="10" width="6" height="14" />
+          <rect x="48" y="24" width="6" height="12" />
+          <rect x="68" y="28" width="6" height="8" />
+          <rect x="10" y="48" width="14" height="6" />
+          <rect x="30" y="48" width="6" height="14" />
+          <rect x="14" y="66" width="8" height="6" />
+          <rect x="46" y="46" width="28" height="28" rx="6" fill="#0284c7" />
+          <text x="60" y="63" font-size="8.5" font-weight="bold" fill="#ffffff" text-anchor="middle">STC</text>
+          <rect x="80" y="48" width="12" height="6" />
+          <rect x="98" y="48" width="12" height="12" />
+          <rect x="82" y="66" width="6" height="8" />
+          <rect x="48" y="80" width="12" height="6" />
+          <rect x="66" y="80" width="6" height="12" />
+          <rect x="80" y="80" width="12" height="12" />
+          <rect x="98" y="80" width="12" height="6" />
+          <rect x="48" y="96" width="6" height="14" />
+          <rect x="60" y="102" width="18" height="6" />
+          <rect x="86" y="96" width="12" height="14" />
+          <rect x="104" y="90" width="6" height="20" />
+        </svg>
+      </div>
+
+      <!-- Slip Upload Simulation -->
+      <div class="space-y-2">
+        <label class="w-full py-2.5 px-3 rounded-2xl bg-white/85 hover:bg-white border border-sky-200 text-xs font-semibold text-sky-800 cursor-pointer flex items-center justify-center gap-2 transition-colors">
+          <span>📎</span>
+          <span id="qrSlipUploadLabel">แนบสลิปการโอนเงิน (จำลอง/อัปโหลดภาพ)</span>
+          <input id="qrSlipFileInput" type="file" accept="image/*" class="hidden" />
+        </label>
+        <div id="qrSlipPreviewContainer" class="hidden rounded-2xl overflow-hidden border border-sky-200 bg-white/90 p-2">
+          <img id="qrSlipPreviewImg" src="" alt="สลิปโอนเงิน" class="max-h-24 mx-auto rounded-xl object-contain" />
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onclick="submitStudentPaymentOrder()"
+        class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-sky-600 hover:from-emerald-600 hover:to-sky-700 text-white text-sm font-bold shadow-lg shadow-sky-500/25 cursor-pointer"
+      >
+        ✓ ยืนยันการชำระเงินและส่งคิวปริ้น
+      </button>
+    </div>
+  </div>
+
+  <!-- Admin Slip Inspection Modal -->
+  <div id="adminSlipModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-sky-950/40 backdrop-blur-md p-4">
+    <div class="liquid-glass rounded-[32px] p-6 max-w-md w-full shadow-2xl space-y-4 text-center">
+      <div class="flex items-center justify-between border-b border-white/70 pb-3">
+        <div class="text-left">
+          <span class="text-[10px] font-bold tracking-wider uppercase text-sky-600">SLIP INSPECTION</span>
+          <h3 id="admSlipTitle" class="text-base font-bold text-sky-950">หลักฐานการชำระเงิน</h3>
+        </div>
+        <button type="button" onclick="closeAdminSlipModal()" class="w-8 h-8 rounded-full bg-white/85 hover:bg-white text-sky-800 text-xs font-bold cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div id="admSlipContent" class="p-4 rounded-2xl bg-white/85 border border-white space-y-3 text-xs text-sky-950"></div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="closeAdminSlipModal()" class="flex-1 py-2.5 rounded-full bg-white/85 hover:bg-white border border-sky-200 text-sky-900 text-xs font-bold cursor-pointer">
+          ปิดหน้าต่าง
+        </button>
+        <button type="button" id="admSlipPrintNowBtn" class="flex-1 py-2.5 rounded-full bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-md cursor-pointer">
+          🖨️ สั่งพิมพ์ทันที (Print Now)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Spring Bounce Toast Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- ========================================================================
+       UNIFIED JAVASCRIPT LOGIC ('sichon_print_unified_db_v6', ROLE-BASED ROUTING)
+       ======================================================================== -->
+  <script>
+    const DB_KEY = 'sichon_print_unified_db_v6';
+    const ACTIVE_SESSION_KEY = 'sichon_unified_active_email';
+    const COLLEGE_DOMAIN = '@sichontc.ac.th';
+
+    const SEED_DATABASE = {
+      users: [
+        {
+          id: '68219100001',
+          email: '68219100001@sichontc.ac.th',
+          password: '123456',
+          name: 'นักศึกษา วิทยาลัยเทคนิคสิชล (01)',
+          department: 'เทคโนโลยีธุรกิจดิจิทัล',
+          role: 'student'
+        },
+        {
+          id: '68219100002',
+          email: '68219100002@sichontc.ac.th',
+          password: '123456',
+          name: 'นักศึกษา วิทยาลัยเทคนิคสิชล (02)',
+          department: 'เทคโนโลยีธุรกิจดิจิทัล',
+          role: 'student'
+        },
+        {
+          id: '68219100003',
+          email: '68219100003@sichontc.ac.th',
+          password: '123456',
+          name: 'นักศึกษา วิทยาลัยเทคนิคสิชล (03)',
+          department: 'เทคโนโลยีธุรกิจดิจิทัล',
+          role: 'student'
+        },
+        {
+          id: '68219100004',
+          email: '68219100004@sichontc.ac.th',
+          password: '123456',
+          name: 'นักศึกษา วิทยาลัยเทคนิคสิชล (04)',
+          department: 'เทคโนโลยีธุรกิจดิจิทัล',
+          role: 'student'
+        },
+        {
+          id: '68219100005',
+          email: '68219100005@sichontc.ac.th',
+          password: '123456',
+          name: 'นักศึกษา วิทยาลัยเทคนิคสิชล (05)',
+          department: 'เทคโนโลยีธุรกิจดิจิทัล',
+          role: 'student'
+        },
+        {
+          id: '68219100006',
+          email: '68219100006@sichontc.ac.th',
+          password: '123456',
+          name: 'นักศึกษา วิทยาลัยเทคนิคสิชล (06)',
+          department: 'เทคโนโลยีธุรกิจดิจิทัล',
+          role: 'student'
+        },
+        {
+          id: '68219100007',
+          email: '68219100007@sichontc.ac.th',
+          password: '123456',
+          name: 'นักศึกษา วิทยาลัยเทคนิคสิชล (07)',
+          department: 'เทคโนโลยีธุรกิจดิจิทัล',
+          role: 'student'
+        },
+        {
+          id: '68219100008',
+          email: '68219100008@sichontc.ac.th',
+          password: '123456',
+          name: 'นักศึกษา วิทยาลัยเทคนิคสิชล (08)',
+          department: 'เทคโนโลยีธุรกิจดิจิทัล',
+          role: 'student'
+        },
+        {
+          id: '68219100009',
+          email: '68219100009@sichontc.ac.th',
+          password: '123456',
+          name: 'นักศึกษา วิทยาลัยเทคนิคสิชล (09)',
+          department: 'เทคโนโลยีธุรกิจดิจิทัล',
+          role: 'student'
+        },
+        {
+          id: '68219100010',
+          email: '68219100010@sichontc.ac.th',
+          password: '123456',
+          name: 'นักศึกษา วิทยาลัยเทคนิคสิชล (10)',
+          department: 'เทคโนโลยีธุรกิจดิจิทัล',
+          role: 'student'
+        },
+        {
+          id: '68219100011',
+          email: '68219100011@sichontc.ac.th',
+          password: '123456',
+          name: 'นักศึกษา วิทยาลัยเทคนิคสิชล (11)',
+          department: 'เทคโนโลยีธุรกิจดิจิทัล',
+          role: 'student'
+        },
+        {
+          id: '68219100012',
+          email: '68219100012@sichontc.ac.th',
+          password: '123456',
+          name: 'นักศึกษา วิทยาลัยเทคนิคสิชล (12)',
+          department: 'เทคโนโลยีธุรกิจดิจิทัล',
+          role: 'student'
+        },
+        {
+          id: '68219100013',
+          email: '68219100013@sichontc.ac.th',
+          password: '123456',
+          name: 'นักศึกษา วิทยาลัยเทคนิคสิชล (13)',
+          department: 'เทคโนโลยีธุรกิจดิจิทัล',
+          role: 'student'
+        },
+        {
+          id: '68219100014',
+          email: '68219100014@sichontc.ac.th',
+          password: '123456',
+          name: 'นักศึกษา วิทยาลัยเทคนิคสิชล (14)',
+          department: 'เทคโนโลยีธุรกิจดิจิทัล',
+          role: 'student'
+        },
+        {
+          id: '68219100015',
+          email: '68219100015@sichontc.ac.th',
+          password: '123456',
+          name: 'นักศึกษา วิทยาลัยเทคนิคสิชล (15)',
+          department: 'เทคโนโลยีธุรกิจดิจิทัล',
+          role: 'student'
+        },
+        {
+          id: '68219100016',
+          email: '68219100016@sichontc.ac.th',
+          password: '123456',
+          name: 'นักศึกษา วิทยาลัยเทคนิคสิชล (16)',
+          department: 'เทคโนโลยีธุรกิจดิจิทัล',
+          role: 'student'
+        },
+        {
+          id: '68219100017',
+          email: '68219100017@sichontc.ac.th',
+          password: '123456',
+          name: 'นักศึกษา วิทยาลัยเทคนิคสิชล (17)',
+          department: 'เทคโนโลยีธุรกิจดิจิทัล',
+          role: 'student'
+        },
+        {
+          id: '68219100018',
+          email: '68219100018@sichontc.ac.th',
+          password: '123456',
+          name: 'นักศึกษา วิทยาลัยเทคนิคสิชล (18)',
+          department: 'เทคโนโลยีธุรกิจดิจิทัล',
+          role: 'student'
+        },
+        {
+          id: '68219100019',
+          email: '68219100019@sichontc.ac.th',
+          password: '123456',
+          name: 'นักศึกษา วิทยาลัยเทคนิคสิชล (19)',
+          department: 'เทคโนโลยีธุรกิจดิจิทัล',
+          role: 'student'
+        },
+        {
+          id: '68219100020',
+          email: '68219100020@sichontc.ac.th',
+          password: '123456',
+          name: 'นักศึกษา วิทยาลัยเทคนิคสิชล (20)',
+          department: 'เทคโนโลยีธุรกิจดิจิทัล',
+          role: 'student'
+        },
+        {
+          id: '68219100021',
+          email: '68219100021@sichontc.ac.th',
+          password: '123456',
+          name: 'นักศึกษา วิทยาลัยเทคนิคสิชล (21)',
+          department: 'เทคโนโลยีธุรกิจดิจิทัล',
+          role: 'student'
+        },
+        {
+          id: '68219100022',
+          email: '68219100022@sichontc.ac.th',
+          password: '123456',
+          name: 'ผู้ดูแลระบบ (แอดมิน 22)',
+          department: 'เทคโนโลยีสารสนเทศ',
+          role: 'admin'
+        }
+      ],
+      settings: {
+        bwPrice: 1,
+        colorPrice: 5,
+        a3Surcharge: 2,
+        duplexDiscountPct: 10,
+        autoPrint: true
+      },
+      jobs: [
+        {
+          billId: 'STC-202601',
+          studentId: '68219100001',
+          studentEmail: '68219100001@sichontc.ac.th',
+          studentName: 'นายนักศึกษา ทดสอบระบบ',
+          fileName: 'รายงานโปรเจกต์จบ_ปวช3.pdf',
+          colorMode: 'color',
+          paperSize: 'A4',
+          sides: 'single',
+          pages: 6,
+          copies: 1,
+          totalPrice: 30,
+          status: 'pending',
+          slipDataUrl: '',
+          createdAt: '14:30 น.'
+        }
+      ]
+    };
+
+    let activeUser = null;
+    let qrTimerHandle = null;
+    let admQueueFilter = 'all';
+
+    let studentDraft = {
+      fileName: 'รายงานโปรเจกต์จบ_ปวช3.pdf',
+      colorMode: 'bw',
+      paperSize: 'A4',
+      sides: 'single',
+      pages: 10,
+      copies: 1,
+      slipDataUrl: '',
+      billId: 'STC-202602'
+    };
+
+    // ------------------------------------------------------------------------
+    // 1. UNIFIED DATABASE HELPERS
+    // ------------------------------------------------------------------------
+    function loadUnifiedDB() {
+      try {
+        const raw = localStorage.getItem(DB_KEY);
+        if (!raw) {
+          localStorage.setItem(DB_KEY, JSON.stringify(SEED_DATABASE));
+          return JSON.parse(JSON.stringify(SEED_DATABASE));
+        }
+        const parsed = JSON.parse(raw);
+        return {
+          users: Array.isArray(parsed.users) && parsed.users.length > 0 ? parsed.users : [...SEED_DATABASE.users],
+          settings: { ...SEED_DATABASE.settings, ...(parsed.settings || {}) },
+          jobs: Array.isArray(parsed.jobs) ? parsed.jobs : [...SEED_DATABASE.jobs]
+        };
+      } catch (err) {
+        return JSON.parse(JSON.stringify(SEED_DATABASE));
+      }
+    }
+
+    function saveUnifiedDB(db) {
+      try {
+        localStorage.setItem(DB_KEY, JSON.stringify(db));
+      } catch (err) {
+        console.warn('Storage save error:', err);
+      }
+    }
+
+    function formatCollegeEmail(rawVal) {
+      const cleaned = rawVal.trim().toLowerCase();
+      if (!cleaned) return '';
+      if (cleaned.includes('@')) return cleaned;
+      return `${cleaned}${COLLEGE_DOMAIN}`;
+    }
+
+    function showToast(msg, variant = 'sky') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const dotCls = variant === 'error' ? 'bg-rose-400' : variant === 'success' ? 'bg-emerald-400' : 'bg-sky-400';
+      el.className = 'toast-spring px-4 py-3 rounded-2xl bg-sky-950/95 text-white text-xs font-medium shadow-2xl border border-sky-400/30 backdrop-blur-md flex items-center gap-2.5';
+      el.innerHTML = `<span class="w-2.5 h-2.5 rounded-full ${dotCls} shrink-0"></span><span>${msg}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(12px)';
+        el.style.transition = 'all 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    // ------------------------------------------------------------------------
+    // 2. UNIFIED SINGLE-LOGIN & ROLE-BASED ROUTING
+    // ------------------------------------------------------------------------
+    function switchUnifiedAuthTab(tab) {
+      const signInForm = document.getElementById('unifiedSignInForm');
+      const regForm = document.getElementById('unifiedRegisterForm');
+      const btnIn = document.getElementById('authTabSignIn');
+      const btnReg = document.getElementById('authTabRegister');
+
+      document.getElementById('signInErrorBox').classList.add('hidden');
+      document.getElementById('registerErrorBox').classList.add('hidden');
+
+      if (tab === 'signin') {
+        signInForm.classList.remove('hidden');
+        regForm.classList.add('hidden');
+        btnIn.className = 'py-2.5 px-3 rounded-full text-xs sm:text-[13px] font-bold transition-all cursor-pointer bg-sky-600 text-white shadow-md shadow-sky-500/25';
+        btnReg.className = 'py-2.5 px-3 rounded-full text-xs sm:text-[13px] font-semibold transition-all cursor-pointer text-sky-900 hover:bg-white/75';
+      } else {
+        signInForm.classList.add('hidden');
+        regForm.classList.remove('hidden');
+        btnReg.className = 'py-2.5 px-3 rounded-full text-xs sm:text-[13px] font-bold transition-all cursor-pointer bg-sky-600 text-white shadow-md shadow-sky-500/25';
+        btnIn.className = 'py-2.5 px-3 rounded-full text-xs sm:text-[13px] font-semibold transition-all cursor-pointer text-sky-900 hover:bg-white/75';
+      }
+    }
+
+    function togglePasswordField(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        btn.textContent = 'ซ่อน';
+      } else {
+        inp.type = 'password';
+        btn.textContent = 'แสดง';
+      }
+    }
+
+    function triggerCardShake(boxId, messageHtml) {
+      const box = document.getElementById(boxId);
+      const card = document.getElementById('unifiedAuthCard');
+      box.innerHTML = messageHtml;
+      box.classList.remove('hidden');
+      card.classList.remove('animate-shake');
+      void card.offsetWidth;
+      card.classList.add('animate-shake');
+    }
+
+    function handleUnifiedSignIn(e) {
+      e.preventDefault();
+      const rawId = document.getElementById('signInIdentifier').value;
+      const email = formatCollegeEmail(rawId);
+      const password = document.getElementById('signInPassword').value.trim();
+
+      if (!email.endsWith(COLLEGE_DOMAIN)) {
+        triggerCardShake('signInErrorBox', `กรุณาใช้อีเมลของวิทยาลัยเทคนิคสิชล (<strong>${COLLEGE_DOMAIN}</strong>) เท่านั้น`);
+        return;
+      }
+
+      const db = loadUnifiedDB();
+      const foundUser = db.users.find((u) => u.email.toLowerCase() === email);
+
+      if (!foundUser) {
+        triggerCardShake('signInErrorBox', `ไม่พบบัญชี <strong>${email}</strong> ในระบบ กรุณาตรวจสอบหรือลงทะเบียนนักศึกษาใหม่`);
+        return;
+      }
+
+      if (foundUser.password !== password) {
+        triggerCardShake('signInErrorBox', 'รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง');
+        return;
+      }
+
+      document.getElementById('signInErrorBox').classList.add('hidden');
+      sessionStorage.setItem(ACTIVE_SESSION_KEY, foundUser.email);
+      routeUserByRole(foundUser);
+    }
+
+    function handleUnifiedRegister(e) {
+      e.preventDefault();
+      const stuId = document.getElementById('regStudentId').value.trim();
+      const fullName = document.getElementById('regFullName').value.trim();
+      const department = document.getElementById('regDepartment').value;
+      const password = document.getElementById('regPassword').value.trim();
+
+      if (!/^\d{11}$/.test(stuId)) {
+        triggerCardShake('registerErrorBox', 'กรุณากรอกรหัสนักศึกษาเป็นตัวเลข 11 หลักให้ถูกต้อง');
+        return;
+      }
+
+      const email = `${stuId}${COLLEGE_DOMAIN}`;
+      const db = loadUnifiedDB();
+
+      if (db.users.some((u) => u.email.toLowerCase() === email || u.id === stuId)) {
+        triggerCardShake('registerErrorBox', `รหัสนักศึกษา <strong>${stuId}</strong> (${email}) ลงทะเบียนไว้แล้ว กรุณาเข้าสู่ระบบ`);
+        return;
+      }
+
+      const newStudent = {
+        id: stuId,
+        email: email,
+        password: password,
+        name: fullName,
+        department: department,
+        role: 'student'
+      };
+
+      db.users.push(newStudent);
+      saveUnifiedDB(db);
+
+      document.getElementById('registerErrorBox').classList.add('hidden');
+      sessionStorage.setItem(ACTIVE_SESSION_KEY, newStudent.email);
+      routeUserByRole(newStudent);
+      showToast(`ลงทะเบียนสำเร็จ! ยินดีต้อนรับ ${newStudent.name}`, 'success');
+    }
+
+    function routeUserByRole(user) {
+      activeUser = user;
+      document.getElementById('unifiedAuthGate').classList.add('hidden');
+
+      if (user.role === 'admin') {
+        // Launch Exclusive Admin Control Center
+        document.getElementById('studentPortalShell').classList.add('hidden');
+        document.getElementById('adminPortalShell').classList.remove('hidden');
+
+        document.getElementById('admProfileName').textContent = user.name;
+        document.getElementById('admProfileEmail').textContent = user.email;
+
+        refreshAdminPortal();
+        switchAdminTab('queue-engine');
+        showToast(`เข้าสู่ระบบผู้ดูแลระบบ (${user.email}) สำเร็จ`, 'success');
+      } else {
+        // Launch Exclusive Student Print Portal
+        document.getElementById('adminPortalShell').classList.add('hidden');
+        document.getElementById('studentPortalShell').classList.remove('hidden');
+
+        document.getElementById('stuProfileName').textContent = user.name;
+        document.getElementById('stuProfileEmail').textContent = user.email;
+        document.getElementById('stuProfileDept').textContent = user.department || 'เทคโนโลยีธุรกิจดิจิทัล';
+
+        refreshStudentPortal();
+        switchStudentTab('new-order');
+        showToast(`ยินดีต้อนรับ ${user.name}`, 'success');
+      }
+    }
+
+    function signOutUser() {
+      activeUser = null;
+      sessionStorage.removeItem(ACTIVE_SESSION_KEY);
+      document.getElementById('signInPassword').value = '';
+      document.getElementById('studentPortalShell').classList.add('hidden');
+      document.getElementById('adminPortalShell').classList.add('hidden');
+      document.getElementById('unifiedAuthGate').classList.remove('hidden');
+      showToast('ออกจากระบบเรียบร้อยแล้ว');
+    }
+
+    // ------------------------------------------------------------------------
+    // 3. COLLAPSIBLE CURVED SIDEBAR (276px <-> 74px)
+    // ------------------------------------------------------------------------
+    function toggleSidebar(sidebarId) {
+      const sb = document.getElementById(sidebarId);
+      const isCollapsed = sb.classList.toggle('is-collapsed');
+
+      const headerRow = sb.querySelector('.sb-header-row');
+      const brandGroup = sb.querySelector('.sb-brand-group');
+      const toggleIcon = sb.querySelector('.sb-toggle-icon');
+      const profileDetails = sb.querySelector('.sb-profile-details');
+      const bottomWidget = sb.querySelector('.sb-bottom-widget');
+      const widgetText = sb.querySelector('.sb-widget-text');
+
+      const labels = sb.querySelectorAll('.nav-label');
+      const metas = sb.querySelectorAll('.nav-meta');
+      const miniBadges = sb.querySelectorAll('.mini-badge');
+      const btns = sb.querySelectorAll('.nav-btn');
+      const lefts = sb.querySelectorAll('.nav-left');
+
+      if (isCollapsed) {
+        brandGroup.classList.add('hidden');
+        headerRow.classList.remove('justify-between', 'px-1.5');
+        headerRow.classList.add('justify-center', 'px-0');
+        toggleIcon.classList.add('rotate-180');
+        profileDetails.classList.add('hidden');
+
+        labels.forEach((el) => el.classList.add('hidden'));
+        metas.forEach((el) => el.classList.add('hidden'));
+        miniBadges.forEach((el) => {
+          el.classList.remove('hidden');
+          el.classList.add('flex');
+        });
+        btns.forEach((b) => {
+          b.classList.remove('px-2.5', 'justify-between');
+          b.classList.add('px-0', 'justify-center');
+        });
+        lefts.forEach((l) => {
+          l.classList.remove('gap-3');
+          l.classList.add('gap-1', 'justify-center');
+        });
+
+        bottomWidget.classList.remove('p-3.5', 'rounded-[22px]');
+        bottomWidget.classList.add('py-3', 'px-1.5', 'rounded-full', 'flex', 'justify-center');
+        widgetText.classList.add('hidden');
+      } else {
+        brandGroup.classList.remove('hidden');
+        headerRow.classList.add('justify-between', 'px-1.5');
+        headerRow.classList.remove('justify-center', 'px-0');
+        toggleIcon.classList.remove('rotate-180');
+        profileDetails.classList.remove('hidden');
+
+        labels.forEach((el) => el.classList.remove('hidden'));
+        metas.forEach((el) => el.classList.remove('hidden'));
+        miniBadges.forEach((el) => {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        });
+        btns.forEach((b) => {
+          b.classList.add('px-2.5', 'justify-between');
+          b.classList.remove('px-0', 'justify-center');
+        });
+        lefts.forEach((l) => {
+          l.classList.add('gap-3');
+          l.classList.remove('gap-1', 'justify-center');
+        });
+
+        bottomWidget.classList.add('p-3.5', 'rounded-[22px]');
+        bottomWidget.classList.remove('py-3', 'px-1.5', 'rounded-full', 'flex', 'justify-center');
+        widgetText.classList.remove('hidden');
+      }
+    }
+
+    // ------------------------------------------------------------------------
+    // 4. STUDENT PORTAL FUNCTIONS (3D PREVIEW, QR MODAL, HISTORY)
+    // ------------------------------------------------------------------------
+    function switchStudentTab(tabKey) {
+      const titles = {
+        'new-order': 'สั่งปริ้นเอกสารใหม่',
+        'my-history': 'ประวัติงานปริ้นของฉัน'
+      };
+      document.getElementById('stuTopBreadcrumb').textContent = titles[tabKey] || 'สั่งปริ้นเอกสารใหม่';
+
+      document.querySelectorAll('.stu-panel').forEach((p) => p.classList.add('hidden'));
+      document.getElementById(`stu-tab-${tabKey}`).classList.remove('hidden');
+
+      document.querySelectorAll('#studentSidebar .nav-btn[data-stu-tab]').forEach((btn) => {
+        const active = btn.getAttribute('data-stu-tab') === tabKey;
+        const indicator = btn.querySelector('.active-indicator');
+        const iconBox = btn.querySelector('.icon-box');
+        if (active) {
+          btn.classList.add('nav-pill-active');
+          if (indicator) indicator.classList.remove('hidden');
+          if (iconBox) {
+            iconBox.classList.remove('bg-white/85', 'text-sky-600');
+            iconBox.classList.add('bg-sky-500', 'text-white');
+          }
+        } else {
+          btn.classList.remove('nav-pill-active');
+          if (indicator) indicator.classList.add('hidden');
+          if (iconBox) {
+            iconBox.classList.add('bg-white/85', 'text-sky-600');
+            iconBox.classList.remove('bg-sky-500', 'text-white');
+          }
+        }
+      });
+
+      if (tabKey === 'my-history') renderStudentHistoryList();
+    }
+
+    function handleStudentFileUpload(file) {
+      if (!file) return;
+      const ext = file.name.split('.').pop().toUpperCase();
+      const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+      const estPages = Math.max(1, Math.min(100, Math.ceil(file.size / 150000)));
+
+      studentDraft.fileName = file.name;
+      studentDraft.pages = estPages;
+      document.getElementById('stuInputPages').value = estPages;
+      document.getElementById('stuDropFileName').textContent = file.name;
+      document.getElementById('stuDropFileBadges').innerHTML = `
+        <span class="px-2.5 py-0.5 rounded-full bg-sky-600 text-white text-[11px] font-bold">${ext}</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-white border border-sky-200 text-sky-800 text-[11px] font-semibold">${sizeMB} MB</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-semibold">ประเมิน ${estPages} หน้า</span>
+      `;
+
+      const beam = document.getElementById('stuScanBeamContainer');
+      beam.innerHTML = '<div class="scan-beam"></div>';
+      setTimeout(() => { beam.innerHTML = ''; }, 1400);
+
+      updateStudentPreviewAndPrice();
+      showToast(`สแกนไฟล์ "${file.name}" สำเร็จ`, 'success');
+    }
+
+    function setStudentOption(key, val) {
+      studentDraft[key] = val;
+
+      if (key === 'colorMode') {
+        togglePillPair('stuMode-bw', 'stuMode-color', val === 'bw');
+      } else if (key === 'paperSize') {
+        togglePillPair('stuSize-A4', 'stuSize-A3', val === 'A4');
+      } else if (key === 'sides') {
+        togglePillPair('stuSide-single', 'stuSide-duplex', val === 'single');
+        const sheet = document.getElementById('stuLivePaper');
+        sheet.classList.remove('paper-flip-anim');
+        void sheet.offsetWidth;
+        sheet.classList.add('paper-flip-anim');
+      }
+
+      updateStudentPreviewAndPrice();
+    }
+
+    function togglePillPair(idA, idB, isA) {
+      const a = document.getElementById(idA);
+      const b = document.getElementById(idB);
+      const on = ['bg-sky-600', 'text-white', 'border-sky-600', 'shadow-sm'];
+      const off = ['bg-white/80', 'text-sky-900', 'border-white', 'hover:bg-white'];
+      if (isA) {
+        a.classList.add(...on); a.classList.remove(...off);
+        b.classList.remove(...on); b.classList.add(...off);
+      } else {
+        b.classList.add(...on); b.classList.remove(...off);
+        a.classList.remove(...on); a.classList.add(...off);
+      }
+    }
+
+    function updateStudentPreviewAndPrice() {
+      const db = loadUnifiedDB();
+      const pages = Math.max(1, parseInt(document.getElementById('stuInputPages').value || '1', 10));
+      const copies = Math.max(1, parseInt(document.getElementById('stuInputCopies').value || '1', 10));
+      studentDraft.pages = pages;
+      studentDraft.copies = copies;
+
+      const isBW = studentDraft.colorMode === 'bw';
+      const isA3 = studentDraft.paperSize === 'A3';
+      const isDuplex = studentDraft.sides === 'duplex';
+
+      const sheet = document.getElementById('stuLivePaper');
+      sheet.classList.toggle('is-bw', isBW);
+      sheet.classList.toggle('size-a3', isA3);
+      sheet.classList.toggle('size-a4', !isA3);
+
+      document.getElementById('stuDuplexPill').classList.toggle('hidden', !isDuplex);
+      document.getElementById('stuPaperSideTag').textContent = isDuplex ? 'หน้า 1–2 / หน้า-หลัง' : 'หน้า 1 / หน้าเดียว';
+      document.getElementById('stuPaperFileFooter').textContent = studentDraft.fileName;
+      document.getElementById('stuPaperPageFooter').textContent = `${pages} หน้า`;
+
+      const colorLabel = isBW ? 'ขาว-ดำ' : 'พิมพ์สี';
+      const sideLabel = isDuplex ? 'หน้า-หลัง' : 'หน้าเดียว';
+      document.getElementById('stuPreviewBadge').textContent = `${studentDraft.paperSize} · ${colorLabel}`;
+
+      // Pricing Formula synced with Admin Settings
+      const baseRate = isBW ? Number(db.settings.bwPrice || 1) : Number(db.settings.colorPrice || 5);
+      const a3Add = isA3 ? Number(db.settings.a3Surcharge || 2) : 0;
+      const subtotal = pages * copies * (baseRate + a3Add);
+      const discountFactor = isDuplex ? 1 - Number(db.settings.duplexDiscountPct || 10) / 100 : 1;
+      const total = Math.max(1, subtotal * discountFactor);
+
+      document.getElementById('stuCalcSpec').textContent = `${colorLabel} · ${studentDraft.paperSize} · ${sideLabel}`;
+      document.getElementById('stuCalcQty').textContent = `${pages} หน้า × ${copies} ชุด (${pages * copies} แผ่น)`;
+
+      const totalEl = document.getElementById('stuCalcTotal');
+      totalEl.textContent = `${total.toFixed(2)} ฿`;
+      totalEl.classList.add('scale-110');
+      setTimeout(() => totalEl.classList.remove('scale-110'), 180);
+
+      return total;
+    }
+
+    function openPromptPayModal() {
+      const total = updateStudentPreviewAndPrice();
+      studentDraft.billId = `STC-${Math.floor(100000 + Math.random() * 900000)}`;
+      studentDraft.slipDataUrl = '';
+
+      document.getElementById('qrBillHeader').textContent = `ชำระเงินรายการ #${studentDraft.billId}`;
+      document.getElementById('qrAmountText').textContent = `${total.toFixed(2)} ฿`;
+      document.getElementById('qrSlipUploadLabel').textContent = 'แนบสลิปการโอนเงิน (จำลอง/อัปโหลดภาพ)';
+      document.getElementById('qrSlipPreviewContainer').classList.add('hidden');
+
+      const modal = document.getElementById('promptPayModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      clearInterval(qrTimerHandle);
+      let secs = 300;
+      const timerEl = document.getElementById('qrTimerText');
+      timerEl.textContent = '05:00';
+      qrTimerHandle = setInterval(() => {
+        secs -= 1;
+        if (secs <= 0) {
+          clearInterval(qrTimerHandle);
+          timerEl.textContent = '00:00';
+          return;
+        }
+        timerEl.textContent = `${String(Math.floor(secs / 60)).padStart(2, '0')}:${String(secs % 60).padStart(2, '0')}`;
+      }, 1000);
+    }
+
+    function closePromptPayModal() {
+      clearInterval(qrTimerHandle);
+      const modal = document.getElementById('promptPayModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitStudentPaymentOrder() {
+      if (!activeUser) return;
+      const db = loadUnifiedDB();
+      const total = updateStudentPreviewAndPrice();
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} น.`;
+
+      const newJob = {
+        billId: studentDraft.billId,
+        studentId: activeUser.id,
+        studentEmail: activeUser.email,
+        studentName: activeUser.name,
+        fileName: studentDraft.fileName,
+        colorMode: studentDraft.colorMode,
+        paperSize: studentDraft.paperSize,
+        sides: studentDraft.sides,
+        pages: studentDraft.pages,
+        copies: studentDraft.copies,
+        totalPrice: total,
+        status: db.settings.autoPrint ? 'printing' : 'pending',
+        slipDataUrl: studentDraft.slipDataUrl,
+        createdAt: timeStr
+      };
+
+      db.jobs.unshift(newJob);
+      saveUnifiedDB(db);
+
+      closePromptPayModal();
+      refreshStudentPortal();
+      switchStudentTab('my-history');
+      showToast(`ชำระเงินสำเร็จ! ส่งคิวงาน #${newJob.billId} เข้าสู่ระบบแล้ว`, 'success');
+    }
+
+    function cancelStudentJob(billId) {
+      const db = loadUnifiedDB();
+      const idx = db.jobs.findIndex((j) => j.billId === billId && j.status === 'pending');
+      if (idx === -1) return;
+      db.jobs.splice(idx, 1);
+      saveUnifiedDB(db);
+      refreshStudentPortal();
+      renderStudentHistoryList();
+      showToast(`ยกเลิกรายการ #${billId} เรียบร้อยแล้ว`);
+    }
+
+    function renderStudentHistoryList() {
+      if (!activeUser) return;
+      const db = loadUnifiedDB();
+      const myJobs = db.jobs.filter((j) => j.studentEmail.toLowerCase() === activeUser.email.toLowerCase());
+      const listEl = document.getElementById('stuHistoryList');
+
+      if (myJobs.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-8 rounded-3xl bg-white/65 border border-white text-center space-y-2">
+            <p class="text-sm font-bold text-sky-950">ยังไม่มีรายการสั่งปริ้นเอกสาร</p>
+            <button type="button" onclick="switchStudentTab('new-order')" class="px-4 py-2 rounded-full bg-sky-600 text-white text-xs font-bold cursor-pointer">
+              + สั่งปริ้นเอกสารใหม่
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = myJobs
+        .map((job) => {
+          const colorTxt = job.colorMode === 'color' ? 'พิมพ์สี' : 'ขาว-ดำ';
+          const sideTxt = job.sides === 'duplex' ? 'หน้า-หลัง' : 'หน้าเดียว';
+
+          let badgeHtml = '';
+          let cancelBtn = '';
+          if (job.status === 'completed') {
+            badgeHtml = `<span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs">✓ เสร็จสิ้นพร้อมรับ</span>`;
+          } else if (job.status === 'printing') {
+            badgeHtml = `<span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 border border-sky-200 font-bold text-xs animate-pulse">🖨️ กำลังพิมพ์...</span>`;
+          } else {
+            badgeHtml = `<span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-200 font-bold text-xs">⏳ รอตรวจสอบ/กำลังปริ้น</span>`;
+            cancelBtn = `<button type="button" onclick="cancelStudentJob('${job.billId}')" class="px-3 py-1 rounded-full bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 text-xs font-semibold transition-colors cursor-pointer">ยกเลิกงาน</button>`;
+          }
+
+          return `
+            <div class="liquid-glass-card rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-sky-600 text-white text-xs font-bold">#${job.billId}</span>
+                  <span class="text-sm font-bold text-sky-950">${job.fileName}</span>
+                  <span class="text-xs text-sky-700">(${job.createdAt})</span>
+                </div>
+                <div class="text-xs text-sky-900/85">
+                  ${colorTxt} · ${job.paperSize} · ${sideTxt} · ${job.pages} หน้า × ${job.copies} ชุด · ยอดชำระ <strong>${Number(job.totalPrice).toFixed(2)} ฿</strong>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                ${badgeHtml}
+                ${cancelBtn}
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function refreshStudentPortal() {
+      const db = loadUnifiedDB();
+      document.querySelectorAll('.cfg-bw-txt').forEach((el) => (el.textContent = db.settings.bwPrice));
+      document.querySelectorAll('.cfg-color-txt').forEach((el) => (el.textContent = db.settings.colorPrice));
+      document.querySelectorAll('.cfg-a3-txt').forEach((el) => (el.textContent = db.settings.a3Surcharge));
+      document.querySelectorAll('.cfg-duplex-txt').forEach((el) => (el.textContent = db.settings.duplexDiscountPct));
+
+      if (activeUser && activeUser.role === 'student') {
+        const myJobs = db.jobs.filter((j) => j.studentEmail.toLowerCase() === activeUser.email.toLowerCase());
+        document.getElementById('stuHistoryBadge').textContent = myJobs.length;
+        document.getElementById('stuMiniHistoryBadge').textContent = myJobs.length;
+      }
+      updateStudentPreviewAndPrice();
+    }
+
+    // ------------------------------------------------------------------------
+    // 5. ADMIN CONTROL CENTER FUNCTIONS
+    // ------------------------------------------------------------------------
+    function switchAdminTab(tabKey) {
+      const titles = {
+        'queue-engine': 'คิวงานปริ้น & Auto-Print',
+        'user-db': 'ฐานข้อมูลบัญชี @sichontc.ac.th',
+        'pricing-settings': 'ตั้งค่าราคาและเครื่องปริ้น'
+      };
+      document.getElementById('admTopBreadcrumb').textContent = titles[tabKey] || 'คิวงานปริ้น & Auto-Print';
+
+      document.querySelectorAll('.adm-panel').forEach((p) => p.classList.add('hidden'));
+      document.getElementById(`adm-tab-${tabKey}`).classList.remove('hidden');
+
+      document.querySelectorAll('#adminSidebar .nav-btn[data-adm-tab]').forEach((btn) => {
+        const active = btn.getAttribute('data-adm-tab') === tabKey;
+        const indicator = btn.querySelector('.active-indicator');
+        const iconBox = btn.querySelector('.icon-box');
+        if (active) {
+          btn.classList.add('nav-pill-active');
+          if (indicator) indicator.classList.remove('hidden');
+          if (iconBox) {
+            iconBox.classList.remove('bg-white/85', 'text-sky-600');
+            iconBox.classList.add('bg-sky-500', 'text-white');
+          }
+        } else {
+          btn.classList.remove('nav-pill-active');
+          if (indicator) indicator.classList.add('hidden');
+          if (iconBox) {
+            iconBox.classList.add('bg-white/85', 'text-sky-600');
+            iconBox.classList.remove('bg-sky-500', 'text-white');
+          }
+        }
+      });
+
+      if (tabKey === 'queue-engine') refreshAdminPortal();
+      if (tabKey === 'user-db') renderAdminUsersTable();
+      if (tabKey === 'pricing-settings') populateAdminSettingsForm();
+    }
+
+    function setAdmQueueFilter(filterKey) {
+      admQueueFilter = filterKey;
+      ['all', 'pending', 'completed'].forEach((k) => {
+        const btn = document.getElementById(`qFilter-${k}`);
+        if (btn) {
+          btn.className =
+            k === filterKey
+              ? 'px-3 py-1 rounded-full text-xs font-bold bg-sky-600 text-white cursor-pointer'
+              : 'px-3 py-1 rounded-full text-xs font-semibold text-sky-900 hover:bg-white/80 cursor-pointer';
+        }
+      });
+      refreshAdminPortal();
+    }
+
+    function refreshAdminPortal() {
+      const db = loadUnifiedDB();
+      const jobs = db.jobs;
+      const totalRev = jobs.reduce((sum, j) => sum + Number(j.totalPrice || 0), 0);
+      const pendingCount = jobs.filter((j) => j.status !== 'completed').length;
+      const completedCount = jobs.filter((j) => j.status === 'completed').length;
+
+      document.getElementById('admKpiRevenue').textContent = `${totalRev.toFixed(2)} ฿`;
+      document.getElementById('admKpiPending').textContent = `${pendingCount} งาน`;
+      document.getElementById('admKpiCompleted').textContent = `${completedCount} งาน`;
+      document.getElementById('admKpiUsers').textContent = `${db.users.length} บัญชี`;
+
+      document.getElementById('admQueueBadge').textContent = pendingCount;
+      document.getElementById('admMiniQueueBadge').textContent = pendingCount;
+      document.getElementById('admUserBadge').textContent = db.users.length;
+      document.getElementById('admMiniUserBadge').textContent = db.users.length;
+
+      // Auto-Print State
+      const autoOn = !!db.settings.autoPrint;
+      document.getElementById('admAutoPrintToggle').checked = autoOn;
+      document.getElementById('admSidebarAutoTag').textContent = autoOn ? 'AUTO-PRINT ON' : 'MANUAL MODE';
+      document.getElementById('admEnginePill').className = autoOn
+        ? 'px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[11px]'
+        : 'px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold text-[11px]';
+      document.getElementById('admEnginePill').textContent = autoOn
+        ? '● เปิดใช้งาน (Auto-Print ON)'
+        : '○ ควบคุมด้วยตนเอง (Manual)';
+
+      // Daily Revenue Chart
+      const days = [
+        { label: 'จันทร์', val: 120 },
+        { label: 'อังคาร', val: 195 },
+        { label: 'พุธ', val: 165 },
+        { label: 'พฤหัสฯ', val: 240 },
+        { label: 'ศุกร์', val: 215 },
+        { label: 'วันนี้ (สด)', val: Math.max(30, totalRev), today: true }
+      ];
+      const maxVal = Math.max(...days.map((d) => d.val), 260);
+      document.getElementById('admRevenueChart').innerHTML = days
+        .map((d) => {
+          const pct = Math.max(18, Math.round((d.val / maxVal) * 100));
+          return `
+            <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end group">
+              <span class="text-[10px] font-bold ${d.today ? 'text-sky-600' : 'text-sky-800/80'}">${d.val.toFixed(0)}฿</span>
+              <div class="w-6 sm:w-8 h-24 rounded-full bg-white/80 border border-white flex items-end overflow-hidden p-0.5 shadow-inner">
+                <div class="w-full rounded-full transition-all duration-500 ${
+                  d.today
+                    ? 'bg-gradient-to-t from-sky-600 to-cyan-400 shadow-[0_0_12px_rgba(14,165,233,0.45)]'
+                    : 'bg-gradient-to-t from-sky-400 to-sky-200 group-hover:from-sky-500 group-hover:to-sky-300'
+                }" style="height: ${pct}%"></div>
+              </div>
+              <span class="text-[10px] font-semibold ${d.today ? 'text-sky-700 font-bold' : 'text-sky-900/75'}">${d.label}</span>
+            </div>
+          `;
+        })
+        .join('');
+
+      // Render Queue Table
+      const q = document.getElementById('admQueueSearchInput').value.trim().toLowerCase();
+      const filteredJobs = jobs.filter((job) => {
+        if (admQueueFilter === 'pending' && job.status === 'completed') return false;
+        if (admQueueFilter === 'completed' && job.status !== 'completed') return false;
+        if (q) {
+          return (
+            job.billId.toLowerCase().includes(q) ||
+            job.studentEmail.toLowerCase().includes(q) ||
+            job.studentName.toLowerCase().includes(q) ||
+            job.fileName.toLowerCase().includes(q)
+          );
+        }
+        return true;
+      });
+
+      const tbody = document.getElementById('admQueueTableBody');
+      if (filteredJobs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-sky-800/75 font-medium">ไม่พบรายการคิวงานตามเงื่อนไขที่เลือก</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filteredJobs
+        .map((job) => {
+          const colorTxt = job.colorMode === 'color' ? 'พิมพ์สี' : 'ขาว-ดำ';
+          const sideTxt = job.sides === 'duplex' ? 'หน้า-หลัง' : 'หน้าเดียว';
+
+          let statusHtml = '';
+          let actionHtml = '';
+          if (job.status === 'completed') {
+            statusHtml = `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-[11px]">✓ เสร็จสิ้น</span>`;
+            actionHtml = `<button type="button" onclick="triggerSpoolerPrintNow('${job.billId}')" class="px-3 py-1.5 rounded-full bg-white/85 hover:bg-white border border-sky-200 text-sky-800 font-semibold text-[11px] cursor-pointer">พิมพ์ซ้ำ</button>`;
+          } else if (job.status === 'printing') {
+            statusHtml = `<span class="px-2.5 py-1 rounded-full bg-sky-100 text-sky-800 font-bold text-[11px] animate-pulse">🖨️ กำลังพิมพ์...</span>`;
+            actionHtml = `<button type="button" onclick="completeAdminJob('${job.billId}')" class="px-3 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] shadow-sm cursor-pointer">✓ เสร็จสิ้น (Complete)</button>`;
+          } else {
+            statusHtml = `<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-200 font-bold text-[11px]">⏳ รอตรวจสอบ</span>`;
+            actionHtml = `<button type="button" onclick="triggerSpoolerPrintNow('${job.billId}')" class="px-3 py-1.5 rounded-full bg-sky-600 hover:bg-sky-700 text-white font-bold text-[11px] shadow-sm cursor-pointer">🖨️ สั่งพิมพ์ทันที (Print Now)</button>`;
+          }
+
+          return `
+            <tr class="hover:bg-white/45 transition-colors">
+              <td class="py-3.5 px-3 font-bold text-sky-700 font-mono">#${job.billId}</td>
+              <td class="py-3.5 px-3">
+                <div class="font-bold text-sky-950">${job.studentName}</div>
+                <div class="text-[11px] text-sky-700 font-medium">${job.studentEmail}</div>
+              </td>
+              <td class="py-3.5 px-3">
+                <div class="font-bold text-sky-950">${job.fileName}</div>
+                <div class="text-[11px] text-sky-800">${colorTxt} · ${job.paperSize} · ${sideTxt} (${job.pages} หน้า × ${job.copies} ชุด)</div>
+              </td>
+              <td class="py-3.5 px-3 font-bold text-sky-950">${Number(job.totalPrice).toFixed(2)} ฿</td>
+              <td class="py-3.5 px-3">${statusHtml}</td>
+              <td class="py-3.5 px-3 text-right">
+                <div class="inline-flex items-center gap-1.5">
+                  <button type="button" onclick="openAdminSlipModal('${job.billId}')" class="px-2.5 py-1.5 rounded-full bg-white/85 hover:bg-white border border-sky-200 text-sky-800 font-semibold text-[11px] cursor-pointer">ดูสลิป</button>
+                  ${actionHtml}
+                </div>
+              </td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    function triggerSpoolerPrintNow(billId) {
+      const db = loadUnifiedDB();
+      const job = db.jobs.find((j) => j.billId === billId);
+      if (!job) return;
+
+      job.status = 'printing';
+      saveUnifiedDB(db);
+      refreshAdminPortal();
+      showToast(`ส่งงาน #${billId} เข้า Printer Spooler แล้ว`, 'sky');
+
+      // Simulated Printer Spooler Progress Bar
+      const laser = document.getElementById('admSpoolerLaser');
+      const bar = document.getElementById('admSpoolerBar');
+      const label = document.getElementById('admSpoolerPctLabel');
+      laser.classList.remove('hidden');
+
+      let pct = 15;
+      bar.style.width = `${pct}%`;
+      label.textContent = `กำลังพิมพ์ #${billId} (${pct}%)`;
+
+      const timer = setInterval(() => {
+        pct += 25;
+        if (pct >= 100) {
+          clearInterval(timer);
+          bar.style.width = '100%';
+          label.textContent = 'พร้อมทำงาน (Standby)';
+          laser.classList.add('hidden');
+          completeAdminJob(billId);
+          return;
+        }
+        bar.style.width = `${pct}%`;
+        label.textContent = `กำลังพิมพ์ #${billId} (${pct}%)`;
+      }, 600);
+    }
+
+    function completeAdminJob(billId) {
+      const db = loadUnifiedDB();
+      const job = db.jobs.find((j) => j.billId === billId);
+      if (!job) return;
+      job.status = 'completed';
+      saveUnifiedDB(db);
+      refreshAdminPortal();
+      showToast(`พิมพ์รายการ #${billId} เสร็จสิ้นพร้อมรับแล้ว`, 'success');
+    }
+
+    function openAdminSlipModal(billId) {
+      const db = loadUnifiedDB();
+      const job = db.jobs.find((j) => j.billId === billId);
+      if (!job) return;
+
+      document.getElementById('admSlipTitle').textContent = `หลักฐานการชำระเงิน #${job.billId}`;
+      const imgHtml = job.slipDataUrl
+        ? `<img src="${job.slipDataUrl}" alt="สลิปโอนเงิน" class="max-h-44 mx-auto rounded-2xl border border-sky-200 object-contain" />`
+        : `<div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 text-sky-800 font-medium">
+             <div class="text-2xl mb-1">🧾</div>
+             ชำระเงินผ่าน QR Code พร้อมเพย์สำเร็จ (${Number(job.totalPrice).toFixed(2)} บาท)
+           </div>`;
+
+      document.getElementById('admSlipContent').innerHTML = `
+        ${imgHtml}
+        <div class="text-left space-y-1 pt-2 border-t border-sky-100">
+          <div>ผู้สั่งพิมพ์: <strong>${job.studentName}</strong> (${job.studentEmail})</div>
+          <div>ไฟล์เอกสาร: <strong>${job.fileName}</strong></div>
+          <div>ยอดโอนสุทธิ: <strong class="text-emerald-700">${Number(job.totalPrice).toFixed(2)} ฿</strong></div>
+        </div>
+      `;
+
+      document.getElementById('admSlipPrintNowBtn').onclick = () => {
+        closeAdminSlipModal();
+        triggerSpoolerPrintNow(billId);
+      };
+
+      const modal = document.getElementById('adminSlipModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAdminSlipModal() {
+      const modal = document.getElementById('adminSlipModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Admin User Database CRUD
+    function renderAdminUsersTable() {
+      const db = loadUnifiedDB();
+      const q = document.getElementById('admUserSearchInput').value.trim().toLowerCase();
+      const filtered = db.users.filter(
+        (u) =>
+          !q ||
+          u.email.toLowerCase().includes(q) ||
+          u.name.toLowerCase().includes(q) ||
+          (u.department || '').toLowerCase().includes(q)
+      );
+
+      document.getElementById('admUsersSubtitle').textContent = `แสดง ${filtered.length} จากทั้งหมด ${db.users.length} บัญชี`;
+
+      const tbody = document.getElementById('admUsersTableBody');
+      tbody.innerHTML = filtered
+        .map((u) => {
+          const isAdmin = u.role === 'admin';
+          const isPrimaryAdmin = u.email.toLowerCase() === '68219100022@sichontc.ac.th';
+          return `
+            <tr class="hover:bg-white/45 transition-colors">
+              <td class="py-3 px-3 font-bold text-sky-700">${u.email}</td>
+              <td class="py-3 px-3 font-semibold text-sky-950">${u.name}</td>
+              <td class="py-3 px-3 text-sky-900">${u.department || '-'}</td>
+              <td class="py-3 px-3 font-mono text-sky-800">${u.password}</td>
+              <td class="py-3 px-3">
+                <button
+                  type="button"
+                  onclick="toggleAccountRole('${u.email}')"
+                  title="คลิกเพื่อสลับสิทธิ์ Admin / Student"
+                  class="px-2.5 py-1 rounded-full font-bold text-[11px] cursor-pointer ${
+                    isAdmin ? 'bg-sky-700 text-white' : 'bg-sky-100 text-sky-800 hover:bg-sky-200'
+                  }"
+                >
+                  ${isAdmin ? '🛡️ Admin' : '🎓 Student'}
+                </button>
+              </td>
+              <td class="py-3 px-3 text-right">
+                <div class="inline-flex items-center gap-1.5">
+                  <button type="button" onclick="resetAccountPassword('${u.email}')" class="px-2.5 py-1 rounded-full bg-white/85 hover:bg-white border border-sky-200 text-sky-800 font-semibold text-[11px] cursor-pointer">
+                    รีเซ็ตรหัส
+                  </button>
+                  ${
+                    isPrimaryAdmin
+                      ? `<span class="px-2 py-1 text-[10.5px] font-bold text-sky-600">แอดมินหลัก</span>`
+                      : `<button type="button" onclick="deleteAccountUser('${u.email}')" class="px-2.5 py-1 rounded-full bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 font-semibold text-[11px] transition-colors cursor-pointer">ลบ</button>`
+                  }
+                </div>
+              </td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    function handleAdminAddUser(e) {
+      e.preventDefault();
+      const rawId = document.getElementById('admNewId').value;
+      const email = formatCollegeEmail(rawId);
+      const idOnly = email.split('@')[0];
+      const name = document.getElementById('admNewName').value.trim();
+      const dept = document.getElementById('admNewDept').value.trim();
+      const pass = document.getElementById('admNewPass').value.trim();
+      const role = document.getElementById('admNewRole').value;
+
+      if (!email.endsWith(COLLEGE_DOMAIN) || !name || !pass) {
+        showToast(`กรุณากรอกข้อมูลให้ครบและใช้อีเมล ${COLLEGE_DOMAIN}`, 'error');
+        return;
+      }
+
+      const db = loadUnifiedDB();
+      if (db.users.some((u) => u.email.toLowerCase() === email)) {
+        showToast(`บัญชี ${email} มีอยู่ในระบบแล้ว`, 'error');
+        return;
+      }
+
+      db.users.unshift({
+        id: idOnly,
+        email: email,
+        password: pass,
+        name: name,
+        department: dept,
+        role: role
+      });
+      saveUnifiedDB(db);
+
+      document.getElementById('admNewId').value = '';
+      document.getElementById('admNewName').value = '';
+      document.getElementById('admNewEmailPreview').textContent = COLLEGE_DOMAIN;
+
+      renderAdminUsersTable();
+      refreshAdminPortal();
+      showToast(`เพิ่มบัญชี ${email} เรียบร้อยแล้ว`, 'success');
+    }
+
+    function toggleAccountRole(email) {
+      if (email.toLowerCase() === '68219100022@sichontc.ac.th') {
+        showToast('ไม่สามารถเปลี่ยนสิทธิ์แอดมินหลักได้', 'error');
+        return;
+      }
+      const db = loadUnifiedDB();
+      const u = db.users.find((item) => item.email.toLowerCase() === email.toLowerCase());
+      if (!u) return;
+      u.role = u.role === 'admin' ? 'student' : 'admin';
+      saveUnifiedDB(db);
+      renderAdminUsersTable();
+      showToast(`เปลี่ยนสิทธิ์ ${email} เป็น ${u.role.toUpperCase()} แล้ว`, 'success');
+    }
+
+    function resetAccountPassword(email) {
+      const db = loadUnifiedDB();
+      const u = db.users.find((item) => item.email.toLowerCase() === email.toLowerCase());
+      if (!u) return;
+      u.password = '123456';
+      saveUnifiedDB(db);
+      renderAdminUsersTable();
+      showToast(`รีเซ็ตรหัสผ่านของ ${email} เป็น "123456" แล้ว`, 'success');
+    }
+
+    function deleteAccountUser(email) {
+      if (email.toLowerCase() === '68219100022@sichontc.ac.th') {
+        showToast('ไม่สามารถลบบัญชีแอดมินหลักได้', 'error');
+        return;
+      }
+      const db = loadUnifiedDB();
+      db.users = db.users.filter((u) => u.email.toLowerCase() !== email.toLowerCase());
+      saveUnifiedDB(db);
+      renderAdminUsersTable();
+      refreshAdminPortal();
+      showToast(`ลบบัญชี ${email} ออกจากฐานข้อมูลแล้ว`);
+    }
+
+    // Admin Pricing Settings
+    function populateAdminSettingsForm() {
+      const db = loadUnifiedDB();
+      document.getElementById('setBwPrice').value = db.settings.bwPrice;
+      document.getElementById('setColorPrice').value = db.settings.colorPrice;
+      document.getElementById('setA3Surcharge').value = db.settings.a3Surcharge;
+      document.getElementById('setDuplexDiscountPct').value = db.settings.duplexDiscountPct;
+    }
+
+    function handleSaveAdminSettings(e) {
+      e.preventDefault();
+      const db = loadUnifiedDB();
+      db.settings.bwPrice = Math.max(0.5, parseFloat(document.getElementById('setBwPrice').value || '1'));
+      db.settings.colorPrice = Math.max(1, parseFloat(document.getElementById('setColorPrice').value || '5'));
+      db.settings.a3Surcharge = Math.max(0, parseFloat(document.getElementById('setA3Surcharge').value || '2'));
+      db.settings.duplexDiscountPct = Math.max(0, Math.min(50, parseFloat(document.getElementById('setDuplexDiscountPct').value || '10')));
+      saveUnifiedDB(db);
+      showToast('บันทึกอัตราค่าบริการเรียบร้อยแล้ว', 'success');
+    }
+
+    // ------------------------------------------------------------------------
+    // 6. INITIALIZATION & CURSOR GLARE / 3D PAPER INTERACTIONS
+    // ------------------------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', () => {
+      // Seed unified DB
+      loadUnifiedDB();
+
+      // Mouse-tracking radial glare on glass cards
+      document.addEventListener('mousemove', (e) => {
+        document.querySelectorAll('.glare-surface').forEach((card) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        });
+      });
+
+      // 3D Interactive Paper Sheet tilt
+      const stuPaper = document.getElementById('stuLivePaper');
+      stuPaper.addEventListener('mousemove', (e) => {
+        const rect = stuPaper.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        stuPaper.style.transform = `rotateY(${x * 22}deg) rotateX(${-y * 22}deg) scale(1.03)`;
+      });
+      stuPaper.addEventListener('mouseleave', () => {
+        stuPaper.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1)';
+      });
+
+      // Unified Auth Listeners
+      document.getElementById('unifiedSignInForm').addEventListener('submit', handleUnifiedSignIn);
+      document.getElementById('unifiedRegisterForm').addEventListener('submit', handleUnifiedRegister);
+
+      document.getElementById('signInIdentifier').addEventListener('input', (e) => {
+        const v = e.target.value.trim();
+        document.getElementById('signInEmailPreview').textContent = v ? formatCollegeEmail(v) : COLLEGE_DOMAIN;
+      });
+
+      document.getElementById('regStudentId').addEventListener('input', (e) => {
+        const digits = e.target.value.replace(/\D/g, '').slice(0, 11);
+        e.target.value = digits;
+        document.getElementById('regEmailPreview').textContent = digits ? `${digits}${COLLEGE_DOMAIN}` : `xxxxxxxxxxx${COLLEGE_DOMAIN}`;
+      });
+
+      // Student Portal Listeners
+      const dropZone = document.getElementById('stuDropZone');
+      const fileInput = document.getElementById('stuFileInput');
+      dropZone.addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', (e) => handleStudentFileUpload(e.target.files[0]));
+      dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('border-sky-600', 'bg-white/90');
+      });
+      dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('border-sky-600', 'bg-white/90');
+      });
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-sky-600', 'bg-white/90');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleStudentFileUpload(e.dataTransfer.files[0]);
+        }
+      });
+
+      document.getElementById('stuInputPages').addEventListener('input', updateStudentPreviewAndPrice);
+      document.getElementById('stuInputCopies').addEventListener('input', updateStudentPreviewAndPrice);
+
+      document.getElementById('qrSlipFileInput').addEventListener('change', (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        document.getElementById('qrSlipUploadLabel').textContent = `✓ แนบสลิปแล้ว: ${f.name}`;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          studentDraft.slipDataUrl = ev.target.result;
+          document.getElementById('qrSlipPreviewImg').src = ev.target.result;
+          document.getElementById('qrSlipPreviewContainer').classList.remove('hidden');
+        };
+        reader.readAsDataURL(f);
+      });
+
+      // Admin Portal Listeners
+      document.getElementById('admAutoPrintToggle').addEventListener('change', (e) => {
+        const db = loadUnifiedDB();
+        db.settings.autoPrint = e.target.checked;
+        saveUnifiedDB(db);
+        refreshAdminPortal();
+        showToast(db.settings.autoPrint ? 'เปิดระบบ Auto-Print อัตโนมัติแล้ว' : 'เปลี่ยนเป็นโหมด Manual แล้ว');
+      });
+
+      document.getElementById('admQueueSearchInput').addEventListener('input', refreshAdminPortal);
+      document.getElementById('admUserSearchInput').addEventListener('input', renderAdminUsersTable);
+      document.getElementById('admAddUserForm').addEventListener('submit', handleAdminAddUser);
+      document.getElementById('admSettingsForm').addEventListener('submit', handleSaveAdminSettings);
+
+      document.getElementById('admNewId').addEventListener('input', (e) => {
+        const v = e.target.value.trim();
+        document.getElementById('admNewEmailPreview').textContent = v ? formatCollegeEmail(v) : COLLEGE_DOMAIN;
+      });
+
+      // Restore active session if already signed in
+      const savedEmail = sessionStorage.getItem(ACTIVE_SESSION_KEY);
+      if (savedEmail) {
+        const db = loadUnifiedDB();
+        const user = db.users.find((u) => u.email.toLowerCase() === savedEmail.toLowerCase());
+        if (user) {
+          routeUserByRole(user);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
